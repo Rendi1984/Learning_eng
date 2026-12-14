@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>לומדים אנגלית בכיף</title>
+<meta name="claude:search" content="English learning app for Hebrew-speaking kids: about 550 words in 19 topics with pictures and spoken audio, plus a practice unit for the Henry and Lucy chapter 1 word list. Games include flashcards, listening quiz, memory, matching, catching falling words, missing letter, spelling, sentence building, riddles, alphabet, songs and a short story. Stars, stickers and badges reward progress. Night-sky theme.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#16145a;--bg2:#221f7a;--card:#ffffff;--ink:#ffffff;--cink:#1d1a4f;--muted:#c9c6ff;--acc:#ffd23f;--ok:#22c55e;--bad:#ff5d5d;--line:#e6e4ff}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);background-image:radial-gradient(1.5px 1.5px at 12% 18%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 72% 9%,#fff9 50%,transparent 51%),radial-gradient(1.5px 1.5px at 88% 42%,#fff6 50%,transparent 51%),radial-gradient(1px 1px at 34% 66%,#fff7 50%,transparent 51%),radial-gradient(1.5px 1.5px at 58% 84%,#fff5 50%,transparent 51%),radial-gradient(1px 1px at 6% 92%,#fff6 50%,transparent 51%);background-attachment:fixed;color:var(--ink);font:18px/1.5 Fredoka,Rubik,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer;border:0;border-radius:18px;min-height:48px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:4px solid var(--acc);outline-offset:3px}
+.wrap{max-width:760px;margin:0 auto;padding:16px 16px 48px}
+.en{direction:ltr;unicode-bidi:isolate}
+header.top{display:flex;align-items:center;gap:14px;padding:6px 0 14px}
+header.top .moon{font-size:52px;line-height:1;filter:drop-shadow(0 0 18px #ffd23f88)}
+h1{font-size:clamp(28px,6vw,42px);line-height:1.05;margin:0;font-weight:700}
+h1 small{display:block;font-size:17px;font-weight:500;color:var(--muted);margin-top:6px}
+h2{font-size:22px;margin:22px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--bg2);color:var(--ink);padding:8px 14px;border:2px solid #ffffff22;font-size:16px}
+.chip b{display:block;font-weight:600}
+.chip span{font-size:13px;color:var(--muted)}
+.chip[aria-pressed=true]{background:var(--acc);color:var(--cink);border-color:var(--acc)}
+.chip[aria-pressed=true] span{color:#4b4580}
+.modes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px}
+.mode{background:var(--card);color:var(--cink);text-align:start;padding:16px;display:flex;gap:12px;align-items:center;box-shadow:0 6px 0 #0003}
+.mode:active{transform:translateY(3px);box-shadow:0 3px 0 #0003}
+.mode .i{font-size:38px;line-height:1}
+.mode b{display:block;font-size:19px}
+.mode span{font-size:14px;color:#5b5690;line-height:1.3;display:block}
+.mode.hot{background:var(--acc)}
+.mode.test{background:#ff8fab}
+.bar{height:12px;background:#ffffff22;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:9px;transition:width .3s}
+.stat{display:flex;justify-content:space-between;font-size:15px;color:var(--muted);margin:16px 0 6px}
+details{background:var(--bg2);border-radius:16px;padding:12px 16px;margin-top:22px}
+summary{cursor:pointer;font-weight:600}
+details li{margin:4px 0}
+.qtop{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.qtop .bar{flex:1}
+.x{background:var(--bg2);color:var(--ink);width:48px;padding:0;font-size:22px}
+.card{background:var(--card);color:var(--cink);border-radius:26px;padding:22px 18px;text-align:center;box-shadow:0 10px 0 #0003}
+.pic{display:flex;justify-content:center;align-items:center;min-height:120px}
+.pic .emo{font-size:104px;line-height:1.1}
+.pic svg{width:140px;height:140px}
+.word{font-size:clamp(40px,11vw,64px);font-weight:700;line-height:1.1;margin:8px 0;letter-spacing:.5px}
+.he{font-size:28px;font-weight:600;color:#6a3fd1}
+.sent{margin-top:14px;background:#f3f1ff;border-radius:16px;padding:12px;font-size:19px}
+.sent .s-en{font-size:21px;font-weight:600}
+.sent .s-he{color:#5b5690;font-size:16px}
+.snd{display:flex;justify-content:center;gap:10px;margin:8px 0}
+.sb{background:var(--acc);color:var(--cink);font-size:22px;padding:0 20px;font-weight:600;box-shadow:0 5px 0 #c79c10}
+.sb.sm{font-size:16px;padding:0 12px;min-height:44px;background:#e9e6ff;box-shadow:0 4px 0 #c9c5f0}
+.reveal{background:#efeaff;color:#6a3fd1;padding:0 18px;font-weight:600}
+.nav{display:flex;gap:10px;margin-top:16px}
+.nav button{flex:1;background:var(--bg2);color:var(--ink);font-weight:600;font-size:18px}
+.nav .go{background:var(--acc);color:var(--cink)}
+.know{display:flex;gap:10px;margin-top:12px}
+.know button{flex:1;font-weight:600;font-size:17px}
+.know .y{background:#d9f8e4;color:#166534}.know .n{background:#ffe1e1;color:#9f1d1d}
+.prompt{min-height:210px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px}
+.big-snd{width:130px;height:130px;border-radius:50%;font-size:58px;background:var(--acc);box-shadow:0 8px 0 #c79c10}
+.qhint{font-size:17px;color:#5b5690}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.opt{background:var(--card);color:var(--cink);min-height:96px;font-size:24px;font-weight:600;padding:10px;box-shadow:0 6px 0 #0003;display:flex;align-items:center;justify-content:center}
+.opt .emo{font-size:64px;line-height:1}
+.opt svg{width:84px;height:84px}
+.opt.en{font-size:28px}
+.opt.right{background:var(--ok);color:#fff}
+.opt.wrong{background:var(--bad);color:#fff}
+.opt:disabled{cursor:default}
+.fb{min-height:64px;margin-top:14px;text-align:center;font-size:22px;font-weight:600}
+.fb .ans{display:block;font-size:19px;font-weight:500;color:var(--muted)}
+.next{display:block;width:100%;margin-top:10px;background:var(--acc);color:var(--cink);font-weight:700;font-size:20px}
+.slots{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:16px 0;direction:ltr}
+.slot{width:44px;height:54px;border-bottom:4px solid #b9b4ec;font-size:34px;font-weight:700;display:flex;align-items:center;justify-content:center;color:var(--cink)}
+.slot.sp{border:0;width:18px}
+.slot.f{border-color:var(--ok)}
+.tiles{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;direction:ltr}
+.tile{width:54px;height:58px;background:#efeaff;color:var(--cink);font-size:30px;font-weight:700;box-shadow:0 5px 0 #c9c5f0}
+.tile.used{visibility:hidden}
+.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.res{text-align:center}
+.stars{font-size:64px;letter-spacing:6px}
+.score{font-size:48px;font-weight:700;color:var(--acc)}
+.list{display:grid;gap:8px;margin-top:14px}
+.row{background:var(--card);color:var(--cink);border-radius:16px;display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 12px;text-align:start}
+.row .emo{font-size:40px;line-height:1;text-align:center}
+.row svg{width:48px;height:48px}
+.row b{font-size:22px}
+.row span{display:block;color:#6a3fd1;font-weight:500}
+.row .sb.sm{min-width:48px}
+.row.ok{outline:3px solid var(--ok)}
+.btns{display:grid;gap:10px;margin-top:18px}
+.btns button{background:var(--bg2);color:var(--ink);font-weight:600;font-size:18px}
+.btns .go{background:var(--acc);color:var(--cink)}
+.gh{margin:18px 0 6px;color:var(--acc);font-weight:600}
+.note{font-size:14px;color:var(--muted);margin-top:8px}
+.empty{background:var(--bg2);border-radius:20px;padding:22px;text-align:center;font-size:20px}
+
+.loot{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--bg2);border-radius:16px;padding:10px 14px}
+.loot .sc{font-size:24px;font-weight:700;color:var(--acc)}
+.loot .stk{font-size:28px;letter-spacing:2px;display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.loot .lock{font-size:14px;color:var(--muted);letter-spacing:0}
+.inst{background:var(--acc);color:var(--cink);border-radius:14px;padding:8px 14px;font-weight:600;margin-bottom:12px}
+.opts.one{grid-template-columns:1fr}
+.opts.one3{grid-template-columns:1fr 1fr 1fr}
+.opts.sm3{grid-template-columns:1fr 1fr 1fr}
+.opts.sm3 .opt,.opts.one3 .opt{font-size:22px;min-height:72px}
+.opt .ci{font-size:34px;margin-inline-end:10px}
+.sentence{font-size:clamp(26px,6vw,34px);font-weight:600;line-height:1.4}
+.blank{color:#6a3fd1}
+.plus{color:var(--acc)}
+.won{font-size:22px;color:var(--acc);font-weight:600}
+.newst{background:var(--card);color:var(--cink);border-radius:20px;padding:14px;font-weight:600;font-size:20px;display:inline-flex;align-items:center;gap:12px}
+.newst span{font-size:56px}
+.mem{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(min-width:560px){.mem{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.mc{aspect-ratio:1/1.05;min-height:0;padding:6px;background:#6c4fe0;background-image:radial-gradient(circle at 50% 45%,#ffd23f 0 14%,transparent 15%),radial-gradient(1.5px 1.5px at 25% 25%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 75% 70%,#fff 50%,transparent 51%);box-shadow:0 5px 0 #0004;display:flex;align-items:center;justify-content:center;color:var(--cink)}
+.mc.up{background:var(--card)}
+.mc.got{background:#d9f8e4;box-shadow:0 0 0 3px var(--ok)}
+.mc .emo{font-size:clamp(40px,12vw,60px);line-height:1}
+.mc svg{width:80%;height:80%}
+.mw{font-size:clamp(18px,5vw,24px);font-weight:700;line-height:1.15;overflow-wrap:anywhere}
+@media(max-width:420px){.opts.sm3,.opts.one3{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.loot{width:100%;border:0;color:var(--ink);text-align:start;font:inherit;cursor:pointer;min-height:56px}
+.feat{width:100%;margin-top:16px;background:var(--acc);color:var(--cink);text-align:start;display:flex;gap:14px;align-items:center;padding:18px;border-radius:24px;box-shadow:0 8px 0 #c79c10}
+.feat .fi{font-size:52px;line-height:1}
+.feat b{display:block;font-size:24px;line-height:1.15}
+.feat>span>span{display:block;font-size:15px}
+.feat .tag{display:inline-block;background:var(--cink);color:var(--acc);border-radius:9px;padding:0 10px;font-weight:600;font-size:14px;margin-bottom:4px}
+.tiles2{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,160px),1fr));gap:10px}
+.tile2{background:var(--card);color:var(--cink);padding:12px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:start;box-shadow:0 5px 0 #0003}
+.tile2 .ti{font-size:34px;line-height:1}
+.tile2 b{font-size:17px;line-height:1.2}
+.tn{font-size:13px;color:#5b5690}
+.feat .tn{color:#4b4580}
+.mini{display:block;width:100%;height:7px;background:#e6e4ff;border-radius:6px;overflow:hidden}
+.mini i{display:block;height:100%;background:#7c5cff;border-radius:6px}
+.mini.big{height:10px;margin:8px 0 2px;background:#fff7}
+.mini.big i{background:var(--cink)}
+.uh{font-size:clamp(22px,5vw,30px);margin:0;flex:1}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.col{display:grid;gap:10px}
+.mk{background:var(--card);color:var(--cink);min-height:72px;font-size:22px;font-weight:600;box-shadow:0 5px 0 #0003;padding:6px}
+.mk .emo{font-size:44px;line-height:1}.mk svg{width:56px;height:56px}
+.mk.sel{background:var(--acc)}
+.mk.got{background:#d9f8e4;box-shadow:0 0 0 3px var(--ok);opacity:.6}
+.cprompt{display:flex;align-items:center;justify-content:center;gap:16px;padding:12px}
+.cpi .emo{font-size:60px}.cpi svg{width:70px;height:70px}
+.field{position:relative;height:min(52vh,420px);margin-top:12px;border-radius:22px;background:#0e0c3f;overflow:hidden}
+.fall{position:absolute;top:-70px;width:31%;min-height:64px;background:var(--card);color:var(--cink);font-size:clamp(17px,4.6vw,24px);font-weight:700;padding:6px;animation:fall linear forwards;box-shadow:0 5px 0 #0004}
+.fall.right{background:var(--ok);color:#fff}.fall.wrong{background:var(--bad);color:#fff}
+@keyframes fall{to{transform:translateY(calc(min(52vh,420px) + 70px))}}
+.line{min-height:56px;font-size:26px;font-weight:600;margin:12px 0;padding:8px;border-bottom:3px dashed #c9c5f0;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.line span{color:#166534}
+.tile.wt{width:auto;padding:0 14px;font-size:24px}
+.abc{direction:ltr;display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px}
+.ab{background:var(--card);color:var(--cink);display:flex;flex-direction:column;align-items:center;padding:8px 4px;box-shadow:0 5px 0 #0003}
+.ab b{font-size:30px;line-height:1.1}.ab .emo{font-size:34px;line-height:1.2}.ab span.en{font-size:14px}
+.ab.on,.ln.on{background:var(--acc)}
+.lines{display:grid;gap:8px;margin-top:12px}
+.ln{background:var(--card);color:var(--cink);border-radius:16px;padding:10px 12px;display:flex;gap:12px;align-items:center}
+.le{font-size:20px;font-weight:600}.lh{color:#5b5690;font-size:16px}
+.nohe .lh{display:none}
+.btns.two{grid-template-columns:1fr 1fr}
+.song{margin-bottom:24px}.song h2{margin-bottom:6px}
+.stick{display:flex;flex-wrap:wrap;gap:10px;font-size:40px}
+.stick .lockd{opacity:.35;font-size:28px;align-self:center}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,170px),1fr));gap:10px}
+.bdg{background:var(--card);color:var(--cink);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:2px}
+.bdg span{font-size:38px;line-height:1}.bdg small{color:#5b5690;font-size:13px}
+.bdg.off{background:var(--bg2);color:var(--muted)}.bdg.off span{filter:grayscale(1);opacity:.45}.bdg.off small{color:var(--muted)}
+</style>
+</head>
+<body>
+<main class="wrap" id="app"><p>טוען…</p></main>
+<script>
+{
+const HL={id:'hl1',title:'<span class="en">Henry and Lucy</span> · פרק 1',sub:'אוצר המילים מהדף של שכבת ד׳',data:[
+[1,'door','דלת','🚪',1,'','Open the door, please.','פתחי את הדלת, בבקשה.'],
+[1,'elephant','פיל','🐘',1,'','The elephant is very big.','הפיל גדול מאוד.'],
+[1,'bear','דוב','🐻',1,'','The bear is brown.','הדוב חום.'],
+[1,'fish','דג','🐟',1,'','The fish can swim.','הדג יודע לשחות.'],
+[2,'wall','קיר','🧱',1,'','The clock is on the wall.','השעון על הקיר.'],
+[2,'clock','שעון','🕰️',1,'','Look at the clock!','תסתכלי על השעון!'],
+[2,'monster','מפלצת','👾',1,'','The monster is green.','המפלצת ירוקה.'],
+[2,'sky','שמיים','🌤️',1,'sky','The sky is blue.','השמיים כחולים.'],
+[3,'moon','ירח','🌙',1,'night','I can see the moon.','אני יכולה לראות את הירח.'],
+[3,'stars','כוכבים','⭐',1,'night','The stars are in the sky.','הכוכבים בשמיים.'],
+[3,'window','חלון','🪟',1,'','Look out of the window.','תסתכלי מהחלון.'],
+[3,'chair','כיסא','🪑',1,'','Sit on the chair.','שבי על הכיסא.'],
+[4,'bag','תיק','🎒',1,'','My book is in my bag.','הספר שלי בתוך התיק שלי.'],
+[4,'carpet','שטיח','svg:carpet',1,'','The cat is on the carpet.','החתול על השטיח.'],
+[4,'jeep','ג׳יפ','🚙',1,'','Dad has a big jeep.','לאבא יש ג׳יפ גדול.'],
+[4,'shoes','נעליים','👟',1,'wear','My shoes are red.','הנעליים שלי אדומות.'],
+[5,'socks','גרביים','🧦',1,'wear','Put on your socks.','תלבשי את הגרביים שלך.'],
+[5,'guitar','גיטרה','🎸',1,'','He can play the guitar.','הוא יודע לנגן בגיטרה.'],
+[5,'bed','מיטה','🛏️',1,'home','The bear is on the bed.','הדוב על המיטה.'],
+[5,'hat','כובע','🎩',1,'wear','I have a yellow hat.','יש לי כובע צהוב.'],
+[6,'gorilla','גורילה','🦍',1,'','The gorilla is in the tree.','הגורילה על העץ.'],
+[6,'book','ספר','📖',1,'','I like this book.','אני אוהבת את הספר הזה.'],
+[6,'ball','כדור','🏀',1,'ball','I kick the ball.','אני בועטת בכדור.'],
+[6,'earth','כדור הארץ','🌍',1,'','We live on the earth.','אנחנו גרים על כדור הארץ.'],
+[7,'live','לגור','🏡',0,'','I live in a house.','אני גרה בבית.'],
+[7,'moonbeam','קרן אור של הירח','🌙✨',0,'night','A moonbeam is light from the moon.','קרן ירח היא אור שמגיע מהירח.'],
+[7,'people','אנשים','👨‍👩‍👧‍👦',1,'ppl','Many people are here.','הרבה אנשים נמצאים כאן.'],
+[7,'cow','פרה','🐄',1,'farm','The cow lives on a farm.','הפרה גרה בחווה.'],
+[8,'clouds','עננים','☁️',1,'sky','The clouds are white.','העננים לבנים.'],
+[8,'farm','חווה','🚜',1,'farm','There are cows on the farm.','יש פרות בחווה.'],
+[8,'house','בית','🏠',1,'home','The house is big.','הבית גדול.'],
+[8,'gift','מתנה','🎁',1,'','This gift is for you!','המתנה הזאת בשבילך!'],
+[9,'sea','ים','🌊',1,'','The fish lives in the sea.','הדג גר בים.'],
+[9,'tree','עץ','🌳',1,'','The bird is in the tree.','הציפור על העץ.'],
+[9,'fly','לעוף','🕊️',1,'','Birds can fly.','ציפורים יכולות לעוף.'],
+[9,'friends','חברים','👭',1,'ppl','We are good friends.','אנחנו חברות טובות.'],
+[10,'help','לעזור','🆘',0,'','Can you help me?','את יכולה לעזור לי?'],
+[10,'can','יכול / יכולה','💪',0,'','I can run.','אני יכולה לרוץ.'],
+[10,'cannot','לא יכול / לא יכולה','🚫',0,'','A fish cannot fly.','דג לא יכול לעוף.'],
+[10,'win','לנצח','🏆',1,'','Our team can win!','הקבוצה שלנו יכולה לנצח!'],
+[11,'on','על','svg:on',1,'pos','The ball is on the table.','הכדור על השולחן.'],
+[11,'near','ליד','svg:near',1,'pos','The ball is near the table.','הכדור ליד השולחן.'],
+[11,'under','מתחת','svg:under',1,'pos','The ball is under the table.','הכדור מתחת לשולחן.'],
+[11,'in','בתוך','svg:in',1,'pos','The ball is in the box.','הכדור בתוך הקופסה.'],
+[12,'put','לשים','👇',0,'','Put the book on the table.','שימי את הספר על השולחן.'],
+[12,'football','כדורגל','⚽',1,'ball','I like to play football.','אני אוהבת לשחק כדורגל.'],
+[12,'game','משחק','🎲',1,'','This game is fun!','המשחק הזה כיפי!'],
+[12,'go','ללכת','🚶',0,'','Let\'s go to the park!','בואי נלך לפארק!'],
+[13,'happy','שמח / שמחה','😀',1,'feel','I am happy today.','אני שמחה היום.'],
+[13,'sad','עצוב / עצובה','😢',1,'feel','The monster is sad.','המפלצת עצובה.'],
+[13,'little','קטן / קטנה','🐭',1,'','The mouse is little.','העכבר קטן.'],
+[13,'everyday','כל יום','📅',0,'','I play every day.','אני משחקת כל יום.'],
+[14,'magic stardust','אבקת כוכבים קסומה','🪄✨',1,'night','The magic stardust shines.','אבקת הכוכבים הקסומה נוצצת.'],
+[14,'superkids','ילדי־על (ילדים גיבורים)','🦸',1,'','The superkids help people.','ילדי־העל עוזרים לאנשים.'],
+[14,'take','לקחת','✋',0,'','Take a pen.','קחי עט.'],
+[14,'find','למצוא','🔍',1,'','I cannot find my bag.','אני לא מוצאת את התיק שלי.'],
+[15,'visit','לבקר','👋',0,'','We visit Grandma.','אנחנו מבקרים את סבתא.'],
+[15,'eat','לאכול','😋',1,'','I eat an apple.','אני אוכלת תפוח.'],
+[15,'wait','לחכות','⏳',0,'','Wait for me!','חכי לי!'],
+[15,'see','לראות','👀',1,'','I see a bird.','אני רואה ציפור.'],
+[16,'more','עוד / יותר','➕',0,'','I want more ice cream.','אני רוצה עוד גלידה.'],
+[16,'meet','לפגוש','🤝',0,'','I meet my friends at school.','אני פוגשת את החברות שלי בבית הספר.'],
+[16,'princess','נסיכה','👸',1,'','The princess lives in a castle.','הנסיכה גרה בטירה.'],
+[16,'practice','להתאמן','🏋️',0,'','We practice football every day.','אנחנו מתאמנים בכדורגל כל יום.'],
+[17,'say','להגיד','🗣️',0,'','Say hello!','תגידי שלום!'],
+[17,'do','לעשות','🛠️',0,'','What do you want to do?','מה את רוצה לעשות?'],
+[17,'tell','לספר','💬',0,'','Tell me a story.','ספרי לי סיפור.'],
+[17,'want','לרצות','💭',0,'','I want a gift.','אני רוצה מתנה.'],
+[18,'give','לתת','🫴',0,'','Give me the book, please.','תני לי את הספר, בבקשה.'],
+[18,'room','חדר','🛋️',1,'home','This is my room.','זה החדר שלי.'],
+[19,'play','לשחק','🤸',0,'','Let\'s play a game!','בואי נשחק משחק!'],
+[19,'player','שחקן','⛹️',1,'ball','He is a good player.','הוא שחקן טוב.'],
+[19,'team','קבוצה','👥',0,'ppl','My team is the best!','הקבוצה שלי הכי טובה!']
+],groups:[[1,3],[4,6],[7,9],[10,12],[13,15],[16,19]],
+cats:[['animals','🐾','חיות','elephant bear fish gorilla cow'],['clothes','👕','בגדים','socks shoes hat'],['home','🏠','בבית ובחדר','door wall clock window chair carpet bed room house'],['nature','🌙','שמיים וטבע','sky moon stars clouds earth sea tree moonbeam'],['people','👫','אנשים','people friends princess superkids player team'],['fun','⚽','משחקים וכיף','football game ball guitar'],['verbs','🏃','מילות פעולה','live fly help win put go take find visit eat wait see meet practice say do tell want give play can cannot'],['where','📍','מילות מיקום (איפה?)','on near under in'],['feel','😊','איך זה? (רגש ותיאור)','happy sad little']],
+other:'everyday more'};
+
+const TABLE='<rect x="12" y="42" width="76" height="9" rx="2" fill="#a0522d"/><rect x="18" y="51" width="7" height="34" fill="#8b4513"/><rect x="75" y="51" width="7" height="34" fill="#8b4513"/>';
+const BALL=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#ef4444"/><path d="M${x-r*.6} ${y-r*.3}q${r*.6} -${r*.5} ${r*1.2} 0" stroke="#fff" stroke-width="2" fill="none"/>`;
+const SV=b=>`<svg viewBox="0 0 100 100" aria-hidden="true">${b}</svg>`;
+const SVG={
+ on:SV(TABLE+BALL(50,32,10)),
+ under:SV(TABLE+BALL(50,76,9)),
+ near:SV('<g transform="translate(-14 0)">'+TABLE+'</g>'+BALL(86,76,9)),
+ in:SV(BALL(50,52,12)+'<path d="M22 54h56v34H22z" fill="#d2a679"/><path d="M22 54l-10-12h20l-10 12M78 54l10-12H68l10 12" fill="#b8865b"/><text x="50" y="77" font-size="12" text-anchor="middle" fill="#7a5230" font-family="sans-serif">BOX</text>'),
+ carpet:SV('<rect x="14" y="30" width="72" height="44" rx="4" fill="#c0392b"/><rect x="22" y="37" width="56" height="30" rx="3" fill="none" stroke="#ffd23f" stroke-width="3"/><path d="M50 42l9 10-9 10-9-10z" fill="#ffd23f"/>'+[34,40,46,52,58,64,70].map(y=>`<path d="M14 ${y}h-7M86 ${y}h7" stroke="#c0392b" stroke-width="2"/>`).join(''))
+};
+
+
+
+const OLD={"units":[{"id":"old-abc","title":"אותיות ABC","icon":"🔤","sec":"התחלה","w":[["Apple","תפוח","🍎",1],["Balloon","בלון","🎈",1],["Cat","חתול","🐱",1],["Dog","כלב","🐶",1],["Egg","ביצה","🥚",1],["Fish","דג","🐟",1],["Giraffe","ג׳ירפה","🦒",1],["Hat","כובע","🎩",1],["Ice cream","גלידה","🍦",1],["Juice","מיץ","🧃",1],["Kite","עפיפון","🪁",1],["Lion","אריה","🦁",1],["Monkey","קוף","🐵",1],["Nose","אף","👃",1],["Orange","תפוז","🍊",1],["Pen","עט","🖊️",1],["Queen","מלכה","👸",1],["Rabbit","ארנב","🐰",1],["Sun","שמש","☀️",1],["Tiger","נמר","🐯",1],["Umbrella","מטריה","☂️",1],["Van","מסחרית","🚐",1],["Whale","לווייתן","🐋",1],["X-ray","רנטגן","🦴",1],["Yellow","צהוב","🟡",1],["Zebra","זברה","🦓",1]]},{"id":"old-easy","title":"צבעים וחיות","icon":"🎨","sec":"התחלה","w":[["Red","אדום","🔴",1],["Blue","כחול","🔵",1],["Green","ירוק","🟢",1],["Yellow","צהוב","🟡",1],["Black","שחור","⚫",1],["White","לבן","⚪",1],["Pink","ורוד","🩷",1],["Purple","סגול","🟣",1],["Orange","כתום","🟠",1],["Brown","חום","🟤",1],["Gray","אפור","🩶",1],["Gold","זהב","🟨",1],["Dog","כלב","🐶",1],["Cat","חתול","🐱",1],["Fish","דג","🐟",1],["Bird","ציפור","🐦",1],["Rabbit","ארנב","🐰",1],["Horse","סוס","🐴",1],["Cow","פרה","🐄",1],["Sheep","כבשה","🐑",1],["Duck","ברווז","🦆",1],["Elephant","פיל","🐘",1],["Giraffe","ג׳ירפה","🦒",1],["Monkey","קוף","🐵",1],["Penguin","פינגווין","🐧",1],["Frog","צפרדע","🐸",1],["Bear","דוב","🐻",1],["Pig","חזיר","🐷",1],["Snake","נחש","🐍",1],["Turtle","צב","🐢",1],["Crocodile","תנין","🐊",1],["Owl","ינשוף","🦉",1],["Fox","שועל","🦊",1],["Wolf","זאב","🐺",1],["Deer","איל","🦌",1],["Butterfly","פרפר","🦋",1],["Bee","דבורה","🐝",1],["Ant","נמלה","🐜",1],["Parrot","תוכי","🦜",1]]},{"id":"old-nums","title":"מספרים","icon":"🔢","sec":"התחלה","w":[["Zero","אפס","0",1],["One","אחד","1",1],["Two","שניים","2",1],["Three","שלוש","3",1],["Four","ארבע","4",1],["Five","חמש","5",1],["Six","שש","6",1],["Seven","שבע","7",1],["Eight","שמונה","8",1],["Nine","תשע","9",1],["Ten","עשר","10",1],["Eleven","אחד עשר","11",1],["Twelve","שנים עשר","12",1],["Thirteen","שלושה עשר","13",1],["Fourteen","ארבעה עשר","14",1],["Fifteen","חמישה עשר","15",1],["Sixteen","שישה עשר","16",1],["Seventeen","שבעה עשר","17",1],["Eighteen","שמונה עשר","18",1],["Nineteen","תשעה עשר","19",1],["Twenty","עשרים","20",1],["Thirty","שלושים","30",1],["Forty","ארבעים","40",1],["Fifty","חמישים","50",1],["Hundred","מאה","100",1],["Thousand","אלף","1K",1],["First","ראשון","🥇",1],["Second","שני","🥈",1],["Third","שלישי","🥉",1]]},{"id":"old-objects","title":"חפצים","icon":"🪣","sec":"התחלה","w":[["Pot","סיר","🍲",1],["Pan","מחבת","🍳",1],["Can","קופסת שימורים","🥫",1],["Bus","אוטובוס","🚌",1],["Pup","גור כלבים","🐶",1],["Hen","תרנגולת","🐔",1],["Pig","חזיר","🐷",1],["Seal","כלב ים","🦭",1],["Camel","גמל","🐪",1],["Gorilla","גורילה","🦍",1],["Yoyo","יויו","🪀",1],["Cup","כוס","☕",1],["Door","דלת","🚪",1],["Bag","תיק","🎒",1],["Box","קופסה","📦",1],["Ball","כדור","⚽",1],["Kite","עפיפון","🪁",1],["Drum","תוף","🥁",1],["Clown","ליצן","🤡",1],["Arrow","חץ","➡️",1]]},{"id":"old-med","title":"משפחה ואוכל","icon":"🍕","sec":"בסיס","w":[["Mom","אמא","👩",0],["Dad","אבא","👨",0],["Sister","אחות","👧",0],["Brother","אח","👦",0],["Grandma","סבתא","👵",1],["Grandpa","סבא","👴",1],["Baby","תינוק","👶",1],["Family","משפחה","👨‍👩‍👧‍👦",1],["Uncle","דוד","👨",0],["Aunt","דודה","👩",0],["Cousin","דוד/ה","🧒",1],["Son","בן","👦",0],["Daughter","בת","👧",0],["Friend","חבר/ה","🤝",1],["Apple","תפוח","🍎",1],["Banana","בננה","🍌",1],["Orange","תפוז","🍊",1],["Bread","לחם","🍞",1],["Cheese","גבינה","🧀",1],["Milk","חלב","🥛",1],["Water","מים","💧",1],["Juice","מיץ","🧃",1],["Egg","ביצה","🥚",1],["Pizza","פיצה","🍕",1],["Cake","עוגה","🎂",1],["Rice","אורז","🍚",1],["Soup","מרק","🥣",1],["Salad","סלט","🥗",1],["Sandwich","כריך","🥪",1],["Cookie","עוגייה","🍪",1],["Chocolate","שוקולד","🍫",1],["Ice cream","גלידה","🍦",1],["Strawberry","תות שדה","🍓",1],["Watermelon","אבטיח","🍉",1],["Grapes","ענבים","🍇",1],["Carrot","גזר","🥕",1],["Tomato","עגבניה","🍅",1],["Corn","תירס","🌽",1]]},{"id":"old-body","title":"גוף האדם","icon":"🦴","sec":"בסיס","w":[["Head","ראש","🗣️",1],["Eye","עין","👁️",1],["Ear","אוזן","👂",1],["Nose","אף","👃",1],["Mouth","פה","👄",1],["Hair","שיער","💇",1],["Hand","יד","✋",1],["Finger","אצבע","☝️",1],["Foot","כף רגל","🦶",0],["Leg","רגל","🦵",0],["Arm","זרוע","💪",0],["Teeth","שיניים","🦷",1],["Knee","ברך","🤸",1],["Shoulder","כתף","🙆",1],["Stomach","בטן","🫃",1],["Neck","צוואר","🧣",1],["Back","גב","🔙",1],["Cheek","לחי","😊",1],["Chin","סנטר","😶",1],["Tongue","לשון","👅",1],["Nail","ציפורן","💅",1],["Thumb","אגודל","👍",1],["Toe","אצבע רגל","🦶",0],["Elbow","מרפק","💪",0],["Wrist","פרק כף יד","⌚",1],["Ankle","קרסול","🦵",0],["Forehead","מצח","🤔",1]]},{"id":"old-school","title":"בית ספר","icon":"🎒","sec":"בסיס","w":[["Book","ספר","📚",0],["Pen","עט","🖊️",1],["Pencil","עיפרון","✏️",1],["Ruler","סרגל","📏",1],["Bag","תיק","🎒",1],["Chair","כיסא","🪑",0],["Board","לוח","📋",1],["Eraser","מחק","🧼",1],["Scissors","מספריים","✂️",1],["Glue","דבק","🧴",1],["Paper","נייר","📄",1],["Map","מפה","🗺️",1],["Teacher","מורה","👩‍🏫",1],["Student","תלמיד","🧑‍🎓",1],["Classroom","כיתה","🏫",1],["Desk","שולחן לימוד","🪑",0],["Computer","מחשב","💻",1],["Notebook","מחברת","📓",1],["Crayon","צבע שעווה","🖍️",1],["Paint","צבע","🎨",1],["Test","מבחן","📝",1],["Homework","שיעורי בית","📖",1],["Grade","ציון","⭐",1],["Library","ספרייה","📚",0],["Playground","מגרש משחקים","🛝",1],["Lunch","ארוחת צהריים","🍱",1],["Recess","הפסקה","🏃",1],["School bus","אוטובוס בית ספר","🚌",1],["Principal","מנהל/ת","👨‍💼",1],["Lesson","שיעור","📐",1]]},{"id":"old-adj","title":"תיאורים","icon":"⭐","sec":"בסיס","w":[["Big","גדול","🐘",1],["Small","קטן","🐭",1],["Hot","חם","🔥",1],["Cold","קר","🧊",1],["Fat","שמן","🐷",1],["Thin","רזה","🪃",1],["Tall","גבוה","🦒",1],["Short","נמוך","🐧",1],["Happy","שמח","😊",1],["Sad","עצוב","😢",1],["Fast","מהיר","⚡",1],["Slow","איטי","🐢",1],["New","חדש","✨",1],["Old","ישן","📜",1],["Clean","נקי","🧼",1],["Dirty","מלוכלך","🪣",1],["Loud","רועש","📢",1],["Quiet","שקט","🤫",1],["Strong","חזק","💪",1],["Weak","חלש","😔",1],["Soft","רך","🧸",1],["Hard","קשה","🪨",1],["Sweet","מתוק","🍬",1],["Sour","חמוץ","🍋",1],["Pretty","יפה","🌸",1],["Ugly","מכוער","👹",1],["Right","נכון","✅",1],["Wrong","שגוי","❌",1],["Good","טוב","👍",1],["Bad","רע","👎",1]]},{"id":"old-weather","title":"מזג אוויר","icon":"☀️","sec":"מתקדם","w":[["Sunny","שמשי","☀️",1],["Rainy","גשום","🌧️",1],["Cloudy","מעונן","☁️",0],["Windy","סוער","💨",1],["Snowy","שלגי","❄️",1],["Hot","חם","🥵",1],["Cold","קר","🥶",1],["Warm","חמים","🌤️",1],["Spring","אביב","🌸",1],["Summer","קיץ","🌞",0],["Autumn","סתיו","🍂",1],["Winter","חורף","☃️",1],["Rainbow","קשת","🌈",1],["Storm","סופה","⛈️",1],["Fog","ערפל","🌫️",1],["Thunder","רעם","⚡",1],["Lightning","ברק","🌩️",1],["Ice","קרח","🧊",1],["Snow","שלג","🌨️",0],["Rain","גשם","🌂",1],["Sun","שמש","🌞",0],["Moon","ירח","🌙",1],["Star","כוכב","⭐",1],["Cloud","ענן","☁️",0],["Hail","ברד","🌨️",0],["Humid","לח","💧",1],["Dry","יבש","🏜️",1]]},{"id":"old-clothes","title":"ביגוד","icon":"👕","sec":"מתקדם","w":[["Shirt","חולצה","👕",1],["Pants","מכנסיים","👖",0],["Dress","שמלה","👗",0],["Shoes","נעליים","👟",0],["Hat","כובע","🎩",1],["Socks","גרביים","🧦",1],["Coat","מעיל","🧥",0],["Scarf","צעיף","🧣",1],["Gloves","כפפות","🧤",1],["Skirt","חצאית","👗",0],["Boots","מגפיים","👢",1],["Glasses","משקפיים","👓",1],["Jacket","ז׳קט","🧥",0],["Sweater","סוודר","🧶",1],["Sandals","סנדלים","👡",1],["Sneakers","נעלי ספורט","👟",0],["Jeans","ג׳ינס","👖",0],["Tie","עניבה","👔",0],["Belt","חגורה","🪢",1],["Cap","כובע מצחייה","🧢",1],["Swimsuit","בגד ים","🩱",1],["Pajamas","פיג׳מה","🛏️",1],["Uniform","מדים","👔",0],["Raincoat","מעיל גשם","🌂",1]]},{"id":"old-transport","title":"תחבורה","icon":"🚗","sec":"מתקדם","w":[["Car","מכונית","🚗",1],["Bus","אוטובוס","🚌",1],["Train","רכבת","🚂",1],["Bike","אופניים","🚲",1],["Plane","מטוס","✈️",1],["Ship","ספינה","🚢",1],["Taxi","מונית","🚕",1],["Truck","משאית","🚛",1],["Helicopter","מסוק","🚁",1],["Rocket","רקטה","🚀",1],["Tractor","טרקטור","🚜",1],["Scooter","קורקינט","🛴",1],["Motorcycle","אופנוע","🏍️",1],["Ambulance","אמבולנס","🚑",1],["Fire truck","משאית כיבוי","🚒",1],["Police car","מכונית משטרה","🚓",1],["Submarine","צוללת","🤿",1],["Hot air balloon","בלון אוויר","🎈",1],["Sailboat","סירת מפרש","⛵",1],["Canoe","קאנו","🛶",1],["Cable car","רכבל","🚡",1],["Wheelchair","כיסא גלגלים","♿",1],["Skateboard","סקייטבורד","🛹",1],["Jet","מטוס סילון","🛩️",1]]},{"id":"old-days","title":"ימים וחודשים","icon":"📅","sec":"מתקדם","w":[["Monday","יום שני","1️⃣",0],["Tuesday","יום שלישי","2️⃣",0],["Wednesday","יום רביעי","3️⃣",0],["Thursday","יום חמישי","4️⃣",0],["Friday","יום שישי","5️⃣",0],["Saturday","שבת","✡️",0],["Sunday","יום ראשון","0️⃣",0],["Weekend","סוף שבוע","🎉",0],["Holiday","חג","🎊",0],["Today","היום","📅",0],["Tomorrow","מחר","➡️",0],["Yesterday","אתמול","⬅️",0],["January","ינואר","❄️",0],["February","פברואר","💕",0],["March","מרץ","🌱",0],["April","אפריל","🌸",0],["May","מאי","🌺",0],["June","יוני","🌻",0],["July","יולי","☀️",0],["August","אוגוסט","🏖️",0],["September","ספטמבר","🍂",0],["October","אוקטובר","🎃",0],["November","נובמבר","🍁",0],["December","דצמבר","⛄",0],["Morning","בוקר","🌅",0],["Afternoon","אחר הצהריים","🌤️",0],["Evening","ערב","🌆",0],["Night","לילה","🌙",0],["Year","שנה","📆",0],["Month","חודש","🗓️",0],["Week","שבוע","7️⃣",0]]},{"id":"old-jobs","title":"מקצועות","icon":"👷","sec":"אלוף","w":[["Doctor","רופא/ה","👨‍⚕️",1],["Teacher","מורה","👩‍🏫",1],["Firefighter","כבאי/ת","👨‍🚒",1],["Police","שוטר/ת","👮",1],["Chef","טבח/ית","👨‍🍳",1],["Farmer","חקלאי/ת","👨‍🌾",1],["Pilot","טייס/ת","👨‍✈️",1],["Singer","זמר/ת","🎤",1],["Artist","אמן/ית","🎨",1],["Dentist","רופא שיניים","🦷",1],["Nurse","אחות/אח","👩‍⚕️",1],["Engineer","מהנדס/ת","👷",1],["Astronaut","אסטרונאוט","👨‍🚀",1],["Vet","וטרינר/ית","🐾",1],["Baker","אופה","🥖",1],["Plumber","שרברב","🔧",1],["Scientist","מדען/ית","🔬",1],["Architect","אדריכל/ית","📐",1],["Actor","שחקן/ית","🎭",1],["Writer","סופר/ת","✍️",1],["Soldier","חייל/ת","💂",1],["Judge","שופט/ת","⚖️",1],["Lawyer","עורך/ת דין","📜",1],["Programmer","מתכנת/ת","💻",1]]},{"id":"old-emotions","title":"רגשות","icon":"😊","sec":"אלוף","w":[["Happy","שמח/ה","😊",1],["Sad","עצוב/ה","😢",1],["Angry","כועס/ת","😠",1],["Scared","מפחד/ת","😨",1],["Surprised","מופתע/ת","😮",1],["Tired","עייף/ה","😴",1],["Excited","נרגש/ת","🤩",1],["Bored","משועמם/ת","😑",1],["Proud","גאה","😤",1],["Shy","ביישן/ית","🙈",1],["Brave","אמיץ/ה","💪",1],["Calm","רגוע/ה","😌",1],["Confused","מבולבל/ת","😵",1],["Lonely","בודד/ה","🥺",1],["Grateful","אסיר/ת תודה","🙏",1],["Love","אהבה","❤️",1],["Hate","שנאה","💢",1],["Hope","תקווה","🌟",1],["Laugh","לצחוק","😂",1],["Cry","לבכות","😭",1],["Smile","לחייך","😀",1],["Hug","חיבוק","🤗",1],["Kind","אדיב/ה","😇",1],["Generous","נדיב/ה","🎁",1]]},{"id":"old-home","title":"בית","icon":"🏠","sec":"אלוף","w":[["House","בית","🏠",1],["Door","דלת","🚪",1],["Window","חלון","🪟",0],["Bedroom","חדר שינה","🛏️",0],["Kitchen","מטבח","🍳",1],["Bathroom","חדר אמבטיה","🛁",1],["Living room","סלון","🛋️",0],["Stairs","מדרגות","🪜",1],["Roof","גג","🏚️",1],["Bed","מיטה","🛏️",0],["Sofa","ספה","🛋️",0],["Table","שולחן","🪑",0],["Chair","כיסא","🪑",0],["Lamp","מנורה","💡",1],["Mirror","מראה","🪞",1],["Clock","שעון","🕐",1],["Phone","טלפון","📱",1],["TV","טלוויזיה","📺",1],["Fridge","מקרר","🧊",1],["Oven","תנור","🔥",1],["Sink","כיור","🚰",1],["Shower","מקלחת","🚿",1],["Toilet","אסלה","🚽",1],["Bookshelf","מדף ספרים","📚",1],["Pillow","כרית","😴",1],["Blanket","שמיכה","🛌",1],["Curtain","וילון","🪟",0],["Floor","רצפה","🟫",1],["Wall","קיר","🧱",1],["Ceiling","תקרה","⬆️",1]]},{"id":"old-garden","title":"גינה וטבע","icon":"🌻","sec":"אלוף","w":[["Tree","עץ","🌳",0],["Flower","פרח","🌸",1],["Grass","דשא","🌿",0],["Leaf","עלה","🍃",1],["Root","שורש","🌱",1],["Seed","זרע","🌰",1],["Sun","שמש","☀️",1],["Rain","גשם","🌧️",1],["Soil","אדמה","🟫",1],["Rock","סלע","🪨",1],["River","נהר","🏞️",1],["Lake","אגם","🏝️",1],["Mountain","הר","⛰️",1],["Forest","יער","🌲",1],["Desert","מדבר","🏜️",1],["Beach","חוף ים","🏖️",1],["Garden","גינה","🌻",0],["Park","פארק","🌳",0],["Rose","ורד","🌹",1],["Sunflower","חמנייה","🌻",0],["Mushroom","פטרייה","🍄",1],["Cactus","צבר","🌵",1],["Bush","שיח","🌿",0],["Pond","בריכה","🐸",1],["Butterfly","פרפר","🦋",1],["Worm","תולעת","🪱",1],["Snail","חילזון","🐌",1],["Spider","עכביש","🕷️",1],["Ladybug","פרת משה רבנו","🐞",1],["Dragonfly","שפירית","🪲",1]]},{"id":"old-holidays","title":"חגים","icon":"🎉","sec":"אלוף","w":[["Passover","פסח","🫓",1],["Hanukkah","חנוכה","🕎",1],["Purim","פורים","🎭",0],["Rosh Hashana","ראש השנה","🍎",1],["Yom Kippur","יום כיפור","🕍",1],["Sukkot","סוכות","🌿",1],["Independence Day","יום העצמאות","🇮🇱",1],["Shabbat","שבת","✡️",1],["Birthday","יום הולדת","🎂",0],["New Year","שנה חדשה","🎆",0],["Valentine","יום האהבה","💕",1],["Halloween","ליל כל הקדושים","🎃",1],["Christmas","כריסמס","🎄",1],["Gift","מתנה","🎁",1],["Party","מסיבה","🎉",1],["Candle","נר","🕯️",1],["Fireworks","זיקוקים","🎆",0],["Costume","תחפושת","🎭",0],["Balloon","בלון","🎈",1],["Cake","עוגה","🎂",0],["Celebration","חגיגה","🥳",1],["Holiday","חג","🎊",1],["Invite","הזמנה","✉️",1],["Parade","מצעד","🎺",1],["Tradition","מסורת","📜",1]]},{"id":"old-vocab2","title":"אוצר מילים 2","icon":"📖","sec":"אלוף","w":[["Farm","חווה","🌾",1],["Donkey","חמור","🫏",1],["Fox","שועל","🦊",1],["Desk","שולחן כתיבה","🖥️",1],["Farmer","חקלאי","👨‍🌾",1],["Taxi","מונית","🚕",1],["Duck","ברווז","🦆",1],["Doctor","רופא","👨‍⚕️",1],["Octopus","תמנון","🐙",1],["Umbrella","מטריה","☂️",1],["Driver","נהג","🚌",1],["Sheep","כבשה","🐑",1],["Mouse","עכבר","🐭",1],["Zero","אפס","0️⃣",1],["Zoo","גן חיות","🦁",1],["Zebra","זברה","🦓",1],["Jump","לקפוץ","🦘",1],["Yes","כן","✅",1],["Up","למעלה","⬆️",1],["Under","מתחת","⬇️",1],["On","על","📍",1],["Has","יש לו/לה","🤲",1],["Six","שש","6️⃣",1],["Max","מקס (שם)","🐕",1],["Yellow","צהוב","🟡",1],["Orange","כתום","🟠",1],["Horse","סוס","🐴",1],["Cow","פרה","🐄",1],["Pup","גור כלבים","🐶",1],["Door","דלת","🚪",1]]}],"secs":["התחלה","בסיס","מתקדם","אלוף"],"abc":[["Aa","Apple","תפוח","🍎"],["Bb","Balloon","בלון","🎈"],["Cc","Cat","חתול","🐱"],["Dd","Dog","כלב","🐶"],["Ee","Egg","ביצה","🥚"],["Ff","Fish","דג","🐟"],["Gg","Giraffe","ג׳ירפה","🦒"],["Hh","Hat","כובע","🎩"],["Ii","Ice cream","גלידה","🍦"],["Jj","Juice","מיץ","🧃"],["Kk","Kite","עפיפון","🪁"],["Ll","Lion","אריה","🦁"],["Mm","Monkey","קוף","🐵"],["Nn","Nose","אף","👃"],["Oo","Orange","תפוז","🍊"],["Pp","Pen","עט","🖊️"],["Qq","Queen","מלכה","👸"],["Rr","Rabbit","ארנב","🐰"],["Ss","Sun","שמש","☀️"],["Tt","Tiger","נמר","🐯"],["Uu","Umbrella","מטריה","☂️"],["Vv","Van","מסחרית","🚐"],["Ww","Whale","לווייתן","🐋"],["Xx","X-ray","רנטגן","🦴"],["Yy","Yellow","צהוב","🟡"],["Zz","Zebra","זברה","🦓"]],"sent":[["This is a cat.","זה חתול."],["I have a dog.","יש לי כלב."],["The bird can fly.","הציפור יכולה לעוף."],["The fish can swim.","הדג יכול לשחות."],["This apple is red.","התפוח הזה אדום."],["My mom is at home.","אמא שלי בבית."],["I like ice cream.","אני אוהב/ת גלידה."],["The lion is big.","האריה גדול."],["I go to school.","אני הולך/ת לבית ספר."],["Today is sunny.","היום שמשי."],["I have two eyes.","יש לי שתי עיניים."],["The book is on the table.","הספר על השולחן."],["She is my sister.","היא אחות שלי."],["We eat bread and cheese.","אנחנו אוכלים לחם וגבינה."],["How are you?","מה שלומך?"],["I am fine, thank you!","אני בסדר, תודה!"],["Good morning!","בוקר טוב!"],["Good night!","לילה טוב!"],["The yellow pot is hot.","הסיר הצהוב חם."],["The brown cow is fat.","הפרה החומה שמנה."],["The green frog is small.","הצפרדע הירוקה קטנה."],["The gray seal is happy.","הכלב הים האפור שמח."],["The red hen is sad.","התרנגולת האדומה עצובה."],["The orange camel is tall.","הגמל הכתום גבוה."],["The yellow yoyo is small.","היוי-יו הצהוב קטן."],["The gray gorilla is big.","הגורילה האפורה גדולה."]],"story":[["Tom is a boy.","טום הוא ילד."],["He is eight years old.","הוא בן שמונה."],["He has a big brown dog.","יש לו כלב גדול וחום."],["His dog's name is Max.","השם של הכלב שלו הוא מקס."],["Tom goes to school every day.","טום הולך לבית ספר כל יום."],["He has a red bag.","יש לו תיק אדום."],["In his bag there is a book and a pen.","בתיק יש ספר ועט."],["The teacher says: Good morning, class!","המורה אומרת: בוקר טוב, כיתה!"],["Tom likes to draw and read.","טום אוהב לצייר ולקרוא."],["After school, Tom plays with Max.","אחרי בית הספר, טום משחק עם מקס."],["Mom makes pizza for dinner.","אמא מכינה פיצה לארוחת ערב."],["It is very yummy!","זה מאוד טעים!"],["At night, Tom reads a book.","בלילה, טום קורא ספר."],["Goodnight, Tom! Goodnight, Max!","לילה טוב, טום! לילה טוב, מקס!"]],"songs":[["ABC Song",["A B C D E F G","H I J K L M N O P","Q R S, T U V","W X, Y and Z","Now I know my ABCs","Next time won't you sing with me?"]],["Head, Shoulders, Knees and Toes",["Head, shoulders, knees and toes,","Knees and toes!","Head, shoulders, knees and toes,","Knees and toes!","And eyes and ears and mouth and nose,","Head, shoulders, knees and toes,","Knees and toes!"]],["If You're Happy",["If you're happy and you know it, clap your hands!","If you're happy and you know it, clap your hands!","If you're happy and you know it,","Then your face will surely show it,","If you're happy and you know it, clap your hands!"]]],"riddles":[["Cat","חתול","🐱","חיה שאוהבת דגים ואומרת מיאו"],["Dog","כלב","🐶","החבר הכי טוב של האדם, נובח ומכשכש בזנב"],["Apple","תפוח","🍎","פרי אדום או ירוק, גדל על עץ"],["Sun","שמש","☀️","כוכב גדול שמאיר ומחמם אותנו ביום"],["Water","מים","💧","שותים אותו, עשוי מ-H₂O, נוזל שקוף"],["Book","ספר","📚","עשוי מדפים, מכיל סיפורים או ידע"],["School","בית ספר","🏫","המקום שאליו הולכים ללמוד כל בוקר"],["Doctor","רופא/ה","👨‍⚕️","עוזר לך כשאתה חולה, עובד בבית חולים"],["Rain","גשם","🌧️","מים שנופלים מהשמיים בחורף"],["Bird","ציפור","🐦","בעל חיים שיש לו כנפיים ומסוגל לעוף"],["Chair","כיסא","🪑","רהיט שיושבים עליו"],["Bread","לחם","🍞","אוכל שעשוי מקמח ואופים בתנור"],["Horse","סוס","🐴","בעל חיים גדול שרוכבים עליו"],["Tree","עץ","🌳","צמח גדול עם גזע, ענפים ועלים"],["Fire","אש","🔥","חם, כתום, מסוכן — לא נוגעים בה!"],["Moon","ירח","🌙","מאיר בלילה, עגול, סובב את כדור הארץ"],["Heart","לב","❤️","שרירי ששולח דם בגוף, סמל של אהבה"],["Milk","חלב","🥛","שתיה לבנה שמגיעה מפרה, עשיר בסידן"],["Happy","שמח","😊","הרגשה טובה — מחייכים ומרוצים"],["Fast","מהיר","⚡","הפוך של איטי — זזים בלי עצירה"]]};
+HL.icon='🌙';HL.plain='Henry and Lucy';HL.glab=g=>`שורות ${g[0]}–${g[1]}`;
+const UNITS=[HL,...OLD.units.map(u=>{
+ const data=u.w.map((x,i)=>[Math.floor(i/4)+1,x[0],x[1],x[2],x[3],'','','']);
+ const rows=data.length?data[data.length-1][0]:1,groups=[];for(let g=1;g<=rows;g+=3)groups.push([g,Math.min(g+2,rows)]);
+ return{id:u.id,title:u.title,plain:u.title,icon:u.icon,sec:u.sec,sub:'',data,groups:groups.length>1?groups:[],cats:null,other:'',glab:g=>`חלק ${Math.ceil(g[0]/3)}`}})];
+
+const KEY='eng_vocab_stats_v1';
+let S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){S={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const FK=KEY+'_flags';let F={};try{F=JSON.parse(localStorage.getItem(FK)||'{}')||{}}catch(e){F={}}
+const saveF=()=>{try{localStorage.setItem(FK,JSON.stringify(F))}catch(e){}};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+
+let ui=0,grp=-1,SRC=null;
+const unit=()=>UNITS[ui];
+const POS={verbs:'v',where:'p',feel:'a'};
+const ALL=UNITS.map(u=>{const cm={};(u.cats||[]).forEach(c=>c[3].split(' ').forEach(x=>cm[x]=c[0]));const ot=(u.other||'').split(' ');
+ return u.data.map(d=>({u:u.id,r:d[0],en:d[1],he:d[2],e:d[3],pic:!!d[4],k:d[5],s:d[6],sh:d[7],id:u.id+':'+d[1],c:cm[d[1]]||'',p:ot.includes(d[1])?'x':POS[cm[d[1]]]||'n'}))});
+const RID=OLD.riddles.map(r=>({en:r[0],he:r[1],e:r[2],def:r[3],pic:true,id:'rid:'+r[0],r:0,k:''}));
+const SENTW=OLD.sent.map((x,i)=>({en:x[0],he:x[1],e:'💬',id:'sent:'+i,r:0,k:''}));
+const cat=id=>unit().cats.find(c=>c[0]===id);
+const esc=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const blankable=w=>!!w.s&&new RegExp('\\b'+esc(w.en)+'\\b','i').test(w.s);
+const pool0=()=>SRC||ALL[ui];
+const words=()=>{const a=ALL[ui];if(grp<0)return a;const[g1,g2]=unit().groups[grp];return a.filter(w=>w.r>=g1&&w.r<=g2)};
+const st=w=>S[w.id]||(S[w.id]={ok:0,bad:0,str:0});
+const known=w=>(S[w.id]?.str||0)>=2;
+const hard=()=>ALL[ui].filter(w=>S[w.id]&&S[w.id].bad>0&&S[w.id].str<2);
+const mark=(w,ok)=>{const s=st(w);if(ok){s.ok++;s.str++}else{s.bad++;s.str=0}save();played()};
+const played=()=>{const t=today();F.days=F.days||[];if(!F.days.includes(t)){F.days.push(t);F.days=F.days.slice(-30);saveF()}};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pic=w=>(w.e||'').startsWith('svg:')?SVG[w.e.slice(4)]:`<span class="emo">${w.e}</span>`;
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const rnd=a=>a[Math.random()*a.length|0];
+const GOOD=['כל הכבוד!','מעולה!','יופי!','איזו אלופה!','נכון מאוד!','מצוין!'];
+
+/* stars, stickers, badges */
+const SK=KEY+'_stars',STICK=['🦄','🐬','🚀','🌈','🦋','🐉','🪐','🧚','🎠','👑','🐼','🏰','🦊','🐳','🎡','🧁','🦜','🌋','🛸','🏆'],STEP=20;
+let stars=0;try{stars=+localStorage.getItem(SK)||0}catch(e){}
+const addStars=n=>{const b=Math.floor(stars/STEP);stars+=n;try{localStorage.setItem(SK,stars)}catch(e){}const a=Math.floor(stars/STEP);return a>b&&a<=STICK.length?STICK[a-1]:''};
+const streak=()=>{const d=F.days||[];let n=0;const t=new Date();for(let i=0;i<30;i++){const x=new Date(t.getFullYear(),t.getMonth(),t.getDate()-i);const k=x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');if(d.includes(k))n++;else if(i>0)break}return n};
+const totalKnown=()=>ALL.flat().filter(known).length;
+const BADGES=()=>{const k=totalKnown(),s=streak();return[
+ ['👣','צעד ראשון','תשובה נכונה ראשונה',stars>0],
+ ['🔥','3 ימים ברצף','לשחק 3 ימים ברצף',s>=3],['🌟','שבוע שלם','לשחק 7 ימים ברצף',s>=7],
+ ['📚','50 מילים','לדעת 50 מילים',k>=50],['🏅','150 מילים','לדעת 150 מילים',k>=150],['👑','300 מילים','לדעת 300 מילים',k>=300],
+ ['🌙','אלופת Henry and Lucy','לדעת את כל מילות הדף',ALL[0].every(known)],
+ ['🎯','מוכנה למבחן','90% ומעלה במבחן תרגול',!!F.test90],['🧠','זיכרון של פיל','משחק זיכרון ב־9 ניסיונות או פחות',!!F.mem9],
+ ['⚡','תופסת מהירה','10 מילים ברצף בתפוס את המילה',!!F.catch10],['🧩','בונת משפטים','6 משפטים בלי טעות',!!F.build6]]};
+
+/* speech */
+const HAS=('speechSynthesis' in window);let V=null;
+const pickV=()=>{try{const vs=speechSynthesis.getVoices().filter(v=>/^en[-_]/i.test(v.lang));V=vs.find(v=>/Samantha|Google US|Aria|Jenny|Zira|Karen|Serena/i.test(v.name))||vs.find(v=>/en[-_]US/i.test(v.lang))||vs[0]||null}catch(e){}};
+if(HAS){pickV();try{speechSynthesis.onvoiceschanged=pickV}catch(e){}}
+const utt=(t,slow)=>{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(V)u.voice=V;u.rate=slow?.55:.85;return u};
+const say=(t,slow)=>{if(!HAS)return;try{speechSynthesis.cancel();speechSynthesis.speak(utt(t,slow))}catch(e){}};
+const sayAll=(lines,onLine)=>{if(!HAS)return;try{speechSynthesis.cancel();lines.forEach((l,i)=>{const u=utt(l);u.onstart=()=>onLine&&onLine(i);u.onend=()=>{if(i===lines.length-1&&onLine)onLine(-1)};speechSynthesis.speak(u)})}catch(e){}};
+
+/* ---------- ROUTING ---------- */
+const go=h=>{if(location.hash.slice(1)===h)route();else location.hash=h};
+const back=()=>{if(location.hash==='#play')history.back();else route()};
+function route(){
+ try{speechSynthesis.cancel()}catch(e){}
+ const h=location.hash.slice(1);
+ if(h.startsWith('u-')){const i=UNITS.findIndex(u=>'u-'+u.id===h);if(i>=0){if(i!==ui){ui=i;grp=-1}return unitPage()}}
+ if(h==='abc')return abcPage();if(h==='sent')return sentPage();if(h==='story')return storyPage();if(h==='songs')return songsPage();if(h==='badges')return badgePage();
+ if(h==='play'&&app.dataset.play)return;
+ home();
+}
+const enter=()=>{app.dataset.play=1;if(location.hash!=='#play')location.hash='play'};
+const leave=()=>{delete app.dataset.play};
+window.addEventListener('hashchange',()=>{if(location.hash!=='#play')leave();route()});
+const bindBack=()=>{const b=$('#home');if(b)b.onclick=back};
+const loot=()=>{const got=Math.min(Math.floor(stars/STEP),STICK.length);return `<button class="loot" id="lootb" aria-label="האוסף והעיטורים שלי"><span class="sc">⭐ ${stars}</span><span class="stk">${STICK.slice(0,got).join('')}${got<STICK.length?`<span class="lock">🔒 עוד ${STEP-stars%STEP} ⭐ למדבקה</span>`:''}</span></button>`};
+const bindLoot=()=>{const b=$('#lootb');if(b)b.onclick=()=>go('badges')};
+
+/* ---------- HOME ---------- */
+function home(){
+ leave();
+ const hl=ALL[0],hk=hl.filter(known).length,s=streak(),bd=BADGES().filter(b=>b[3]).length;
+ const tile=(i)=>{const u=UNITS[i],a=ALL[i],k=a.filter(known).length;return `<button class="tile2" data-u="${u.id}"><span class="ti">${u.icon}</span><b>${u.title}</b><span class="mini"><i style="width:${k/a.length*100}%"></i></span><span class="tn">${k}/${a.length}</span></button>`};
+ app.innerHTML=`
+ <header class="top"><div class="moon">🌙</div><h1>לומדים אנגלית בכיף<small>${s>1?`🔥 ${s} ימים ברצף · `:''}${totalKnown()} מילים שאת יודעת · ${bd} עיטורים</small></h1></header>
+ ${loot()}
+ <button class="feat" data-u="hl1"><span class="fi">🎯</span><span><span class="tag">למבחן</span><b class="en">Henry and Lucy</b><span>פרק 1 · 73 מילים מהדף, ותרגול כמו במבחן</span><span class="mini big"><i style="width:${hk/hl.length*100}%"></i></span><span class="tn">${hk}/${hl.length} מילים ידועות</span></span></button>
+ ${OLD.secs.map(sec=>`<h2>${sec}</h2><div class="tiles2">${UNITS.map((u,i)=>u.sec===sec?tile(i):'').join('')}</div>`).join('')}
+ <h2>קוראים, שומעים ושרים</h2>
+ <div class="tiles2">
+  <button class="tile2" data-r="abc"><span class="ti">🔤</span><b>האלפבית</b><span class="tn">26 אותיות</span></button>
+  <button class="tile2" data-r="sent"><span class="ti">💬</span><b>משפטים</b><span class="tn">${OLD.sent.length} משפטים</span></button>
+  <button class="tile2" data-r="story"><span class="ti">🐶</span><b>הסיפור של טום</b><span class="tn">סיפור קצר</span></button>
+  <button class="tile2" data-r="songs"><span class="ti">🎵</span><b>שירים</b><span class="tn">${OLD.songs.length} שירים</span></button>
+  <button class="tile2" data-m="riddle"><span class="ti">🕵️</span><b>חידות</b><span class="tn">מה אני?</span></button>
+  <button class="tile2" data-r="badges"><span class="ti">🏅</span><b>העיטורים שלי</b><span class="tn">${bd}/${BADGES().length}</span></button>
+ </div>
+ ${HAS?'':'<p class="note">הדפדפן הזה לא יודע להקריא. כדאי לפתוח בכרום או בספארי.</p>'}
+ <details><summary>להורה</summary><ol>
+  <li>עד המבחן: רק הכרטיס הצהוב של <span class="en">Henry and Lucy</span>. שאר הנושאים הם חזרה על חומר קודם.</li>
+  <li>15–20 דקות בכל פעם. עדיף פעמיים ביום קצר מאשר פעם אחת ארוכה.</li>
+  <li>מילה נחשבת "ידועה" אחרי שתי תשובות נכונות ברצף. טעות מחזירה אותה לרשימת המילים הקשות של הנושא.</li>
+  <li>ההתקדמות נשמרת בדפדפן של המכשיר הזה בלבד.</li>
+ </ol><button class="chip" id="reset" style="margin-top:6px">איפוס כל ההתקדמות</button></details>`;
+ app.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>go('u-'+b.dataset.u));
+ app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>go(b.dataset.r));
+ app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>start(b.dataset.m));
+ bindLoot();
+ $('#reset').onclick=e=>{const b=e.target;if(b.dataset.c){S={};F={};save();saveF();stars=0;try{localStorage.setItem(SK,0)}catch(x){}home()}else{b.dataset.c=1;b.textContent='בטוח? לחצי שוב לאיפוס'}};
+ scrollTo(0,0);
+}
+
+/* ---------- UNIT PAGE ---------- */
+const MODES=[
+ ['learn','📖','לומדים מילים','רואים תמונה, שומעים, ומבינים'],
+ ['listen','👂','שומעים ובוחרים','שומעים מילה ובוחרים מה היא'],
+ ['read','👀','קוראים ומבינים','קוראים באנגלית ובוחרים בעברית'],
+ ['memory','🃏','משחק זיכרון','מוצאים זוג: מילה ותמונה'],
+ ['match','🔗','התאמה','מחברים כל מילה לתמונה שלה'],
+ ['catch','⚡','תפסי את המילה','לוחצים על המילה לפני שהיא נופלת'],
+ ['letter','🔡','האות החסרה','איזו אות חסרה במילה?'],
+ ['spell','✏️','מאייתים','בונים את המילה מאותיות'],
+ ['list','📋','כל המילים','רשימה עם הקראה']
+];
+const TMODES=[
+ ['bank','🖼️','מילה לתמונה','בוחרים מילה ממחסן המילים'],
+ ['sort','🗂️','מיון לפי נושא','לאיזו קבוצה המילה שייכת?'],
+ ['odd','🔍','יוצאת דופן','איזו מילה לא שייכת?'],
+ ['fill','🧩','משלימים משפט','בוחרים את המילה החסרה'],
+ ['build','🧱','בונים משפט','מסדרים מילים למשפט']
+];
+const NUM={bank:'1. ',sort:'2. ',odd:'3. ',fill:'4–5. '};
+const can=m=>{const a=ALL[ui];if(m==='sort'||m==='odd')return !!unit().cats;if(m==='fill')return a.some(blankable);if(m==='build')return a.some(w=>w.s);if(['bank','memory','match'].includes(m))return a.filter(w=>w.pic).length>=6;return true};
+const mb=([m,i,t,d],c='')=>`<button class="mode ${c}" data-m="${m}"><span class="i">${i}</span><span><b>${t}</b><span>${d}</span></span></button>`;
+function unitPage(){
+ leave();
+ const u=unit(),a=ALL[ui],k=a.filter(known).length,h=hard().length,isT=ui===0;
+ const gl=[['הכול',a]].concat(u.groups.map(g=>[u.glab(g),a.filter(w=>w.r>=g[0]&&w.r<=g[1])]));
+ app.innerHTML=`
+ <div class="qtop"><button class="x" id="home" aria-label="חזרה">→</button><h1 class="uh">${u.icon} ${u.title}</h1></div>
+ ${u.sub?`<p class="note" style="margin-top:-6px">${u.sub} · ${a.length} מילים</p>`:''}
+ ${loot()}
+ <div class="stat"><span>מילים שאת כבר יודעת</span><span>${k} / ${a.length}</span></div>
+ <div class="bar"><i style="width:${k/a.length*100}%"></i></div>
+ ${gl.length>1?`<h2>על אילו מילים מתאמנים?</h2><div class="chips">${gl.map(([t,ws],i)=>`<button class="chip" data-g="${i-1}" aria-pressed="${grp===i-1}"><b>${t}</b><span>${ws.filter(known).length}/${ws.length} ✓</span></button>`).join('')}</div>`:''}
+ <h2>${isT?'שלב א׳: ':''}לומדים ומשחקים</h2>
+ <div class="modes">${MODES.filter(x=>can(x[0])).map(x=>mb(x)).join('')}</div>
+ <h2>${isT?'שלב ב׳: מתרגלים כמו במבחן':'מתרגלים'}</h2>
+ <div class="modes">${TMODES.filter(x=>can(x[0])).map(x=>mb(isT&&NUM[x[0]]?[x[0],x[1],NUM[x[0]]+x[2],x[3]]:x)).join('')}
+  ${mb(['hard','💪',`המילים הקשות שלי (${h})`,'רק מילים שטעית בהן'],'hot')}
+  ${mb(['test','🎯','מבחן תרגול',isT?'20 שאלות בסדר של המבחן, בלי עברית':'15 שאלות מכל הסוגים'],'test')}
+ </div>
+ ${isT?`<details><summary>להורה: איך לתרגל עד המבחן</summary><ol>
+  <li>שלב א׳ קודם, קבוצת שורות אחת בכל פעם: <b>לומדים מילים</b> ואז <b>שומעים ובוחרים</b>.</li>
+  <li>שלב ב׳ על כל הדף: אלה סוגי השאלות מהדף של המבחן. המבחן כולו באנגלית, בלי עברית.</li>
+  <li>בסוף כל יום: <b>המילים הקשות שלי</b>. ביום שלפני המבחן: <b>מבחן תרגול</b> פעם־פעמיים.</li>
+  <li>סעיף 6 במבחן (נכון / לא נכון על הסיפורים) עוד לא כאן, כי צריך את הטקסט של הסיפורים.</li>
+ </ol></details>`:''}`;
+ bindBack();bindLoot();
+ $('#home').onclick=()=>go('');
+ app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{grp=+b.dataset.g;unitPage()});
+ app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>start(b.dataset.m));
+ scrollTo(0,0);
+}
+
+/* ---------- LEARN ---------- */
+let L=[],li=0;
+function learn(){
+ const w=L[li];
+ app.innerHTML=`
+ <div class="qtop"><button class="x" id="home" aria-label="חזרה">✕</button><div class="bar"><i style="width:${(li+1)/L.length*100}%"></i></div><span>${li+1}/${L.length}</span></div>
+ <div class="card">
+  <div class="pic">${pic(w)}</div>
+  <div class="word en">${w.en}</div>
+  <div class="snd"><button class="sb" id="s1">🔊 שמעי</button><button class="sb sm" id="s2">🐢 לאט</button></div>
+  <div id="hv"><button class="reveal" id="rv">מה זה בעברית?</button></div>
+  ${w.s?`<div class="sent"><div class="s-en en">${w.s} <button class="sb sm" id="s3" aria-label="הקראת המשפט">🔊</button></div><div class="s-he">${w.sh}</div></div>`:''}
+ </div>
+ <div class="know"><button class="n" id="kn">🤔 עוד לא יודעת</button><button class="y" id="ky">👍 יודעת!</button></div>
+ <div class="nav"><button id="pv" ${li?'':'disabled'}>→ הקודם</button><button class="go" id="nx">${li<L.length-1?'הבא ←':'סיום ✓'}</button></div>`;
+ bindBack();
+ $('#s1').onclick=()=>say(w.en);$('#s2').onclick=()=>say(w.en,1);if($('#s3'))$('#s3').onclick=()=>say(w.s);
+ $('#rv').onclick=()=>{$('#hv').innerHTML=`<div class="he">${w.he}</div>`};
+ const nx=()=>{if(li<L.length-1){li++;learn();say(L[li].en)}else back()};
+ $('#nx').onclick=nx;$('#pv').onclick=()=>{if(li){li--;learn();say(L[li].en)}};
+ $('#ky').onclick=()=>{const s=st(w);if(s.str<1)s.str=1;save();played();nx()};
+ $('#kn').onclick=()=>{const s=st(w);s.bad++;s.str=0;save();nx()};
+}
+
+/* ---------- QUIZ ENGINE ---------- */
+let Q=[],qi=0,score=0,firsts=0,wrongs=[],qmode='',earned=0;
+const OK={bank:w=>w.pic,sort:w=>!!w.c,odd:w=>!!w.c,fill:blankable,spell:w=>w.en.length<=12,letter:w=>/[a-z]/i.test(w.en),listen:()=>true,read:()=>true,reverse:()=>true,riddle:()=>true,slisten:()=>true};
+const TITLE={bank:'1. איזו מילה מתאימה לתמונה?',sort:'2. לאיזה נושא המילה שייכת?',odd:'3. איזו מילה יוצאת דופן?',fill:'4–5. איזו מילה משלימה את המשפט?'};
+function pickQ(pool,t,n){return shuf(pool.filter(OK[t])).sort((a,b)=>(S[a.id]?.str||0)-(S[b.id]?.str||0)).slice(0,n).map(w=>({w,t}))}
+function start(m){
+ qmode=m;earned=0;SRC=null;enter();
+ if(m==='list')return list();
+ if(m==='memory')return memory();
+ if(m==='match')return matchGame();
+ if(m==='catch')return catchGame();
+ if(m==='build')return buildGame(ALL[ui].filter(w=>w.s).map(w=>[w.s,w.sh]));
+ if(m==='sbuild')return buildGame(OLD.sent);
+ if(m==='stbuild')return buildGame(OLD.story);
+ const all=ALL[ui];
+ if(m==='riddle'){SRC=RID;Q=shuf(RID).slice(0,10).map(w=>({w,t:'riddle'}));return begin()}
+ if(m==='slisten'){SRC=SENTW;Q=shuf(SENTW).slice(0,10).map(w=>({w,t:'slisten'}));return begin()}
+ let pool=m==='hard'?hard():['test','bank','sort','odd','fill'].includes(m)?all:words();
+ if(m==='learn'){L=pool.slice();li=0;learn();say(L[0].en);return}
+ if(!pool.length){app.innerHTML=`<div class="empty">אין עדיין מילים קשות 🎉<br>כשתטעי במילה, היא תופיע כאן.</div><div class="btns"><button class="go" id="home">חזרה</button></div>`;bindBack();return}
+ if(m==='test'&&ui===0)Q=[...pickQ(all,'bank',4),...pickQ(all,'sort',4),...pickQ(all,'odd',4),...pickQ(all,'fill',8)];
+ else if(m==='test')Q=shuf(all).slice(0,15).map(w=>({w,t:rnd(['listen','read','reverse','bank','letter'].filter(t=>OK[t](w)))}));
+ else if(m==='hard')Q=shuf(pool).slice(0,12).map(w=>({w,t:rnd(['listen','read','reverse','fill','letter'].filter(t=>OK[t](w)))}));
+ else Q=shuf(pickQ(pool,m,m==='spell'?8:12));
+ begin();
+}
+function begin(){qi=0;score=0;firsts=Q.length;wrongs=[];ask()}
+function distract(w,needPic,n=3){
+ let c=pool0().filter(x=>x!==w&&x.he!==w.he&&x.en.toLowerCase()!==w.en.toLowerCase()&&(!needPic||x.pic)&&!(w.k&&x.k===w.k));
+ const near=c.filter(x=>Math.abs(x.r-w.r)<=3&&x.r);
+ return shuf(near.length>=n?near:c).slice(0,n);
+}
+function top(t){return `<div class="qtop"><button class="x" id="home" aria-label="חזרה">✕</button><div class="bar"><i style="width:${qi/Q.length*100}%"></i></div><span>${Math.min(qi+1,Q.length)}/${Q.length}</span></div>${t?`<div class="inst">${t}</div>`:''}`}
+function build(q){
+ const w=q.w,all=ALL[ui];
+ if(q.t==='listen'){const p=w.pic,o=shuf([w,...distract(w,p)]);return{prompt:`<button class="big-snd" id="ps" aria-label="השמעה">🔊</button><button class="sb sm" id="ps2">🐢 לאט</button><div class="qhint">${p?'הקשיבי ובחרי את התמונה':'הקשיבי ובחרי מה זה בעברית'}</div>`,opts:o.map(x=>({h:p?pic(x):x.he,ok:x===w})),auto:w.en}}
+ if(q.t==='slisten'){const o=shuf([w,...distract(w)]);return{prompt:`<button class="big-snd" id="ps" aria-label="השמעה">🔊</button><button class="sb sm" id="ps2">🐢 לאט</button><div class="qhint">הקשיבי למשפט ובחרי מה הוא אומר</div>`,opts:o.map(x=>({h:x.he,ok:x===w})),cls:'one',auto:w.en,explain:`<span class="en">${w.en}</span>`}}
+ if(q.t==='read'){const o=shuf([w,...distract(w)]);return{prompt:`<div class="qhint">מה זה בעברית?</div><div class="word en">${w.en}</div>`,opts:o.map(x=>({h:x.he,ok:x===w}))}}
+ if(q.t==='reverse'){const o=shuf([w,...distract(w)]);return{prompt:`<div class="pic">${pic(w)}</div><div class="he">${w.he}</div><div class="qhint">איך אומרים באנגלית?</div>`,opts:o.map(x=>({h:x.en,ok:x===w})),cls:'en'}}
+ if(q.t==='riddle'){const o=shuf([w,...distract(w)]);return{prompt:`<div class="qhint">חידה: מה אני?</div><div class="he">${w.def}</div>`,opts:o.map(x=>({h:x.en,ok:x===w})),cls:'en',explain:`${w.e} <span class="en">${w.en}</span> = ${w.he}`}}
+ if(q.t==='bank'){const o=shuf([w,...distract(w,true,5)]);return{prompt:`<div class="pic">${pic(w)}</div>`,opts:o.map(x=>({h:x.en,ok:x===w})),cls:'en sm3'}}
+ if(q.t==='letter'){const idx=[...w.en].map((c,i)=>/[a-z]/i.test(c)?i:-1).filter(i=>i>=0),i=rnd(idx),c=w.en[i],up=c===c.toUpperCase();
+  let ls=shuf('abcdefghijklmnopqrstuvwxyz'.split('').filter(x=>x!==c.toLowerCase())).slice(0,3).map(x=>up?x.toUpperCase():x);
+  return{prompt:`<div class="pic">${pic(w)}</div><div class="word en">${w.en.slice(0,i)}<span class="blank">_</span>${w.en.slice(i+1)}</div><button class="sb sm" id="ps">🔊</button>`,opts:shuf([{h:c,ok:true},...ls.map(x=>({h:x,ok:false}))]),cls:'en',explain:`<span class="en">${w.en}</span> = ${w.he}`}}
+ if(q.t==='sort'){const cs=shuf([cat(w.c),...shuf(unit().cats.filter(c=>c[0]!==w.c)).slice(0,2)]);
+  return{prompt:`<div class="word en">${w.en}</div><button class="sb sm" id="ps">🔊</button>`,opts:cs.map(c=>({h:`<span class="ci">${c[1]}</span>${c[2]}`,ok:c[0]===w.c})),cls:'one',auto:w.en,explain:`<span class="en">${w.en}</span> ${w.he} ← ${cat(w.c)[2]}`}}
+ if(q.t==='odd'){const pick=shuf(unit().cats.filter(c=>c[0]!==w.c&&all.filter(x=>x.c===c[0]).length>=2))[0];
+  const two=shuf(all.filter(x=>x.c===pick[0])).slice(0,2),o=shuf([w,...two]);
+  return{prompt:`<div class="qhint">שתי מילים שייכות לאותו נושא. איזו מילה לא?</div>`,opts:o.map(x=>({h:x.en,ok:x===w})),cls:'en one3',
+   explain:`<span class="en">${two[0].en}, ${two[1].en}</span> = ${pick[2]}<br><span class="en">${w.en}</span> (${w.he}) = ${cat(w.c)[2]}`}}
+ if(q.t==='fill'){const re=new RegExp('\\b'+esc(w.en)+'\\b','i'),m=w.s.match(re)[0];
+  const d=shuf(all.filter(x=>x.p!==w.p&&x.p!=='x'&&x.en!==w.en))[0];
+  return{prompt:`<div class="sentence en">${w.s.replace(re,'<span class="blank">______</span>')}</div>`,opts:shuf([{h:m,ok:true},{h:d.en,ok:false}]),cls:'en',sayOk:w.s,explain:`<span class="en">${w.s}</span><br>${w.sh}`}}
+}
+function ask(){
+ if(qi>=Q.length)return result();
+ const q=Q[qi],w=q.w;
+ if(q.t==='spell')return spell(q);
+ const B=build(q);
+ app.innerHTML=`${top(qmode==='test'&&ui===0||qmode==='hard'?TITLE[q.t]||'':'')}<div class="card prompt">${B.prompt}</div>
+ <div class="opts ${B.cls||''}">${B.opts.map((o,i)=>`<button class="opt" data-i="${i}">${o.h}</button>`).join('')}</div>
+ <div class="fb" id="fb" aria-live="polite"></div>`;
+ bindBack();
+ if($('#ps'))$('#ps').onclick=()=>say(w.en);if($('#ps2'))$('#ps2').onclick=()=>say(w.en,1);
+ if(B.auto)say(B.auto);
+ app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+  const ok=B.opts[+b.dataset.i].ok;
+  app.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(B.opts[+x.dataset.i].ok)x.classList.add('right')});
+  answer(q,ok,()=>b.classList.add('wrong'),B);
+ });
+}
+const nextBtn=(after,fn)=>{const n=document.createElement('button');n.className='next';n.textContent='הבא ←';n.onclick=fn;after.after(n);n.focus()};
+function answer(q,ok,onBad,B={}){
+ const w=q.w,fb=$('#fb');
+ mark(w,ok);
+ if(ok){if(!q.retry){score++;earned++}fb.innerHTML=`🌟 ${rnd(GOOD)}${q.retry?'':' <span class="plus">+1 ⭐</span>'}${B.explain&&q.t!=='fill'?`<span class="ans">${B.explain}</span>`:''}`;say(B.sayOk||w.en);setTimeout(()=>{if(Q[qi]===q){qi++;ask()}},B.explain?2000:1200);return}
+ onBad&&onBad();
+ if(!wrongs.includes(w))wrongs.push(w);
+ if(!q.retry){Q.splice(Math.min(qi+3,Q.length),0,{w,t:q.t,retry:1})}
+ fb.innerHTML=`לא נורא, ננסה שוב עוד מעט 💪<span class="ans">${B.explain||`<span class="en">${w.en}</span> = ${w.he}`}</span>`;
+ say(B.sayOk||w.en);
+ nextBtn(fb,()=>{qi++;ask()});
+}
+
+/* ---------- SPELL ---------- */
+function spell(q){
+ const w=q.w,letters=[...w.en];let pos=0,miss=0,hint=false;
+ const tl=shuf(letters.map((c,i)=>({c,i})).filter(x=>x.c!==' '));
+ app.innerHTML=`${top()}<div class="card">
+  <div class="pic">${pic(w)}</div><div class="he">${w.he}</div>
+  <div class="snd"><button class="sb sm" id="s1">🔊 שמעי</button><button class="sb sm" id="s2">🐢 לאט</button><button class="sb sm" id="hn">💡 רמז</button></div>
+  <div class="slots">${letters.map(c=>`<div class="slot ${c===' '?'sp':''}"></div>`).join('')}</div>
+  <div class="tiles">${tl.map((t,j)=>`<button class="tile" data-j="${j}">${t.c}</button>`).join('')}</div>
+ </div><div class="fb" id="fb" aria-live="polite"></div>`;
+ bindBack();$('#s1').onclick=()=>say(w.en);$('#s2').onclick=()=>say(w.en,1);
+ const slots=app.querySelectorAll('.slot'),tiles=[...app.querySelectorAll('.tile')];
+ const skip=()=>{while(letters[pos]===' ')pos++};
+ const place=j=>{tiles[j].classList.add('used');slots[pos].textContent=letters[pos];slots[pos].classList.add('f');pos++;skip();if(pos>=letters.length)done()};
+ const tryTile=j=>{if(pos>=letters.length)return;const b=tiles[j];if(b.classList.contains('used'))return;
+  if(tl[j].c===letters[pos])place(j);else{miss++;b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')}};
+ tiles.forEach((b,j)=>b.onclick=()=>tryTile(j));
+ $('#hn').onclick=()=>{if(pos>=letters.length)return;hint=true;place(tl.findIndex((t,k)=>t.c===letters[pos]&&!tiles[k].classList.contains('used')))};
+ const kd=e=>{if(!document.body.contains(tiles[0])){document.removeEventListener('keydown',kd);return}const c=e.key.toLowerCase();if(c.length!==1||pos>=letters.length)return;
+  if(c===letters[pos].toLowerCase()){const j=tl.findIndex((t,k)=>t.c===letters[pos]&&!tiles[k].classList.contains('used'));if(j>=0)place(j)}else if(/[a-z]/.test(c))miss++};
+ document.addEventListener('keydown',kd);
+ const done=()=>{document.removeEventListener('keydown',kd);tiles.forEach(t=>t.disabled=true);$('#hn').disabled=true;
+  if(miss===0&&!hint)return answer(q,true);
+  mark(w,false);if(!wrongs.includes(w))wrongs.push(w);
+  if(!q.retry)Q.splice(Math.min(qi+3,Q.length),0,{w,t:'spell',retry:1});
+  $('#fb').innerHTML=`יפה שסיימת! ננסה אותה שוב עוד מעט 💪<span class="ans"><span class="en">${w.en}</span> = ${w.he}</span>`;say(w.en);
+  nextBtn($('#fb'),()=>{qi++;ask()})};
+ say(w.en);
+}
+
+/* ---------- MEMORY ---------- */
+const picPool=n=>{let p=words().filter(w=>w.pic);if(p.length<n)p=p.concat(shuf(ALL[ui].filter(w=>w.pic&&!p.includes(w))).slice(0,n-p.length));return shuf(p).sort((a,b)=>(S[a.id]?.str||0)-(S[b.id]?.str||0)).slice(0,n)};
+function memory(){
+ const ws=picPool(6),cards=shuf(ws.flatMap(w=>[{w,k:'w'},{w,k:'p'}]));
+ let open=[],pairs=0,tries=0,lock=false;
+ app.innerHTML=`<div class="qtop"><button class="x" id="home" aria-label="חזרה">✕</button><div class="bar"><i id="mb" style="width:0"></i></div><span id="mt">0 ניסיונות</span></div>
+ <div class="inst">הפכי שני קלפים ומצאי זוג: מילה באנגלית + התמונה שלה</div>
+ <div class="mem">${cards.map((c,i)=>`<button class="mc" data-i="${i}" aria-label="קלף ${i+1}"></button>`).join('')}</div>
+ <div class="fb" id="fb" aria-live="polite"></div>`;
+ bindBack();
+ const els=[...app.querySelectorAll('.mc')];
+ const face=(i,on)=>{const c=cards[i],b=els[i];b.classList.toggle('up',on);b.innerHTML=on?(c.k==='w'?`<span class="en mw">${c.w.en}</span>`:pic(c.w)):''};
+ els.forEach((b,i)=>b.onclick=()=>{
+  if(lock||b.classList.contains('up'))return;
+  face(i,true);if(cards[i].k==='w')say(cards[i].w.en);
+  open.push(i);if(open.length<2)return;
+  tries++;$('#mt').textContent=tries+' ניסיונות';
+  const [a,c]=open;open=[];
+  if(cards[a].w===cards[c].w){
+   pairs++;[a,c].forEach(j=>els[j].classList.add('got'));say(cards[a].w.en);played();
+   $('#fb').innerHTML=`🌟 ${rnd(GOOD)} <span class="en">${cards[a].w.en}</span>`;$('#mb').style.width=pairs/6*100+'%';
+   if(pairs===6)setTimeout(()=>{if(tries<=9){F.mem9=1;saveF()}endScreen(tries<=9?3:tries<=13?2:1,`מצאת את כל הזוגות ב־${tries} ניסיונות!`,6+(tries<=9?3:0),ws,memory)},900);
+  }else{lock=true;$('#fb').textContent='';setTimeout(()=>{face(a,false);face(c,false);lock=false},1100)}
+ });
+}
+
+/* ---------- MATCH ---------- */
+function matchGame(){
+ const all=picPool(10),boards=[all.slice(0,5),all.slice(5,10)].filter(b=>b.length>=3);
+ let bi=0,perfect=0,miss=new Set();const total=boards.flat().length;
+ const board=()=>{
+  const ws=boards[bi],L1=shuf(ws),R1=shuf(ws);let sel=null,left=ws.length;
+  app.innerHTML=`<div class="qtop"><button class="x" id="home" aria-label="חזרה">✕</button><div class="bar"><i style="width:${bi/boards.length*100}%"></i></div><span>${bi+1}/${boards.length}</span></div>
+  <div class="inst">לחצי על מילה, ואז על התמונה שלה</div>
+  <div class="mt"><div class="col">${L1.map((w,i)=>`<button class="mk en" data-l="${i}">${w.en}</button>`).join('')}</div>
+  <div class="col">${R1.map((w,i)=>`<button class="mk mp" data-r="${i}">${pic(w)}</button>`).join('')}</div></div>
+  <div class="fb" id="fb" aria-live="polite"></div>`;
+  bindBack();
+  const Ls=[...app.querySelectorAll('[data-l]')],Rs=[...app.querySelectorAll('[data-r]')];
+  Ls.forEach((b,i)=>b.onclick=()=>{Ls.forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=i;say(L1[i].en)});
+  Rs.forEach((b,i)=>b.onclick=()=>{
+   if(sel===null){b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');$('#fb').textContent='קודם בוחרים מילה באנגלית 👈';return}
+   const w=L1[sel];
+   if(R1[i]===w){Ls[sel].classList.add('got');b.classList.add('got');Ls[sel].disabled=b.disabled=true;Ls[sel].classList.remove('sel');sel=null;left--;
+    mark(w,!miss.has(w));if(!miss.has(w))perfect++;say(w.en);$('#fb').innerHTML=`🌟 ${rnd(GOOD)}`;
+    if(!left)setTimeout(()=>{bi++;if(bi<boards.length)board();else{score=perfect;firsts=total;earned=perfect;wrongs=[...miss];result()}},800)}
+   else{miss.add(w);b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');$('#fb').textContent='לא זה, נסי שוב'}
+  });
+ };
+ board();
+}
+
+/* ---------- CATCH ---------- */
+function catchGame(){
+ const ws=shuf(words()).slice(0,12);let i=0,run=0,best=0,tm=null,dur=6.5;
+ score=0;firsts=ws.length;wrongs=[];earned=0;Q=ws;
+ app.innerHTML=`<div class="qtop"><button class="x" id="home" aria-label="חזרה">✕</button><div class="bar"><i id="cb" style="width:0"></i></div><span id="cr">⚡ 0</span></div>
+ <div class="card cprompt" id="cp"></div><div class="field" id="fd"></div><div class="fb" id="fb" aria-live="polite"></div>`;
+ $('#home').onclick=()=>{clearTimeout(tm);back()};
+ const fd=$('#fd');
+ const next=()=>{clearTimeout(tm);if(i>=ws.length){if(best>=10){F.catch10=1;saveF()}return result()}
+  const w=ws[i],o=shuf([w,...distract(w,false,2)]);
+  $('#fb').textContent='';$('#cp').innerHTML=`<div class="cpi">${pic(w)}</div><div class="he">${w.he}</div>`;$('#cb').style.width=i/ws.length*100+'%';
+  fd.innerHTML=o.map((x,j)=>`<button class="fall en" data-j="${j}" style="inset-inline-start:${j*33.33+1}%;animation-duration:${dur}s">${x.en}</button>`).join('');
+  const fin=ok=>{clearTimeout(tm);fd.querySelectorAll('.fall').forEach(b=>{b.disabled=true;b.style.animationPlayState='paused';if(o[+b.dataset.j]===w)b.classList.add('right')});
+   mark(w,ok);
+   if(ok){score++;earned++;run++;best=Math.max(best,run);dur=Math.max(3.5,dur-.25);$('#fb').innerHTML=`🌟 ${rnd(GOOD)} <span class="plus">+1 ⭐</span>`}
+   else{run=0;wrongs.push(w);$('#fb').innerHTML=`<span class="en">${w.en}</span> = ${w.he}`}
+   $('#cr').textContent='⚡ '+run;say(w.en);i++;setTimeout(next,ok?900:1800)};
+  fd.querySelectorAll('.fall').forEach(b=>b.onclick=()=>{const ok=o[+b.dataset.j]===w;if(!ok)b.classList.add('wrong');fin(ok)});
+  tm=setTimeout(()=>fin(false),dur*1000);
+ };
+ next();
+}
+
+/* ---------- BUILD SENTENCES ---------- */
+function buildGame(src){
+ const ss=shuf(src).slice(0,6);let i=0,perfect=0;const bad=[];
+ const one=()=>{
+  if(i>=ss.length){if(perfect===ss.length){F.build6=1;saveF()}score=perfect;firsts=ss.length;earned=perfect;wrongs=bad;Q=ss;return result()}
+  const [en,he]=ss[i],tok=en.split(' ');let pos=0,miss=0;const tl=shuf(tok.map((t,k)=>({t,k})));
+  app.innerHTML=`<div class="qtop"><button class="x" id="home" aria-label="חזרה">✕</button><div class="bar"><i style="width:${i/ss.length*100}%"></i></div><span>${i+1}/${ss.length}</span></div>
+  <div class="inst">סדרי את המילים למשפט</div>
+  <div class="card"><div class="he">${he}</div><div class="snd"><button class="sb sm" id="s1">🔊 שמעי</button><button class="sb sm" id="hn">💡 רמז</button></div>
+  <div class="line en" id="ln"></div><div class="tiles">${tl.map((x,j)=>`<button class="tile wt" data-j="${j}">${x.t}</button>`).join('')}</div></div>
+  <div class="fb" id="fb" aria-live="polite"></div>`;
+  bindBack();$('#s1').onclick=()=>say(en);
+  const tiles=[...app.querySelectorAll('.wt')];
+  const place=j=>{tiles[j].classList.add('used');$('#ln').innerHTML+=`<span>${tok[pos]}</span> `;pos++;if(pos>=tok.length)fin()};
+  tiles.forEach((b,j)=>b.onclick=()=>{if(b.classList.contains('used')||pos>=tok.length)return;if(tl[j].t===tok[pos])place(j);else{miss++;b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')}});
+  $('#hn').onclick=()=>{if(pos<tok.length){miss++;place(tl.findIndex((x,k)=>x.t===tok[pos]&&!tiles[k].classList.contains('used')))}};
+  const fin=()=>{say(en);played();if(!miss){perfect++;$('#fb').innerHTML=`🌟 ${rnd(GOOD)} <span class="plus">+1 ⭐</span>`;i++;setTimeout(one,1600)}
+   else{bad.push({en,he,e:'💬'});$('#fb').innerHTML='יפה! בפעם הבאה בלי טעויות 💪';nextBtn($('#fb'),()=>{i++;one()})}};
+ };
+ one();
+}
+
+/* ---------- RESULT / END ---------- */
+const row=(w,cls='')=>`<div class="row ${cls}"><div>${pic(w)}</div><div><b class="en">${w.en}</b><span>${w.he}</span></div><button class="sb sm" data-say="${String(w.en).replace(/"/g,'&quot;')}" aria-label="הקראה">🔊</button></div>`;
+const bindSay=()=>app.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>say(b.dataset.say));
+function result(){
+ const p=firsts?Math.round(score/firsts*100):0,st3=p>=90?'⭐⭐⭐':p>=70?'⭐⭐':'⭐',bonus=p>=90?3:0,newSt=addStars(earned+bonus);
+ if(qmode==='test'&&p>=90&&ui===0){F.test90=1;saveF()}
+ const msg=p>=90?'מושלם!':p>=70?'יפה מאוד! עוד קצת תרגול':'התחלה טובה. נתרגל את מה שקשה';
+ app.innerHTML=`<div class="res"><div class="stars">${st3}</div><div class="score">${p}%</div><h2>${msg}</h2><p>${score} מתוך ${firsts} נכונות בפעם הראשונה</p><p class="won">+${earned+bonus} ⭐ ${bonus?'(כולל בונוס 3 על 90%+)':''}</p>${newSt?`<div class="newst"><span>${newSt}</span>מדבקה חדשה לאוסף!</div>`:''}</div>
+ ${wrongs.length?`<div class="gh">לחזור עליהן:</div><div class="list">${wrongs.map(w=>row(w)).join('')}</div>`:''}
+ <div class="btns">${wrongs.length&&w0(wrongs)?'<button class="go" id="hw">💪 לתרגל את המילים הקשות</button>':''}<button id="ag" class="${wrongs.length?'':'go'}">🔁 עוד סיבוב</button><button id="home">חזרה</button></div>`;
+ bindSay();bindBack();$('#ag').onclick=()=>start(qmode);
+ if($('#hw'))$('#hw').onclick=()=>start('hard');
+}
+const w0=ws=>ws[0]&&ws[0].u;
+function endScreen(n,title,gain,ws,again){
+ const newSt=addStars(gain);
+ app.innerHTML=`<div class="res"><div class="stars">${'⭐'.repeat(n)}</div><h2>${title}</h2><p class="won">+${gain} ⭐</p>${newSt?`<div class="newst"><span>${newSt}</span>מדבקה חדשה לאוסף!</div>`:''}</div>
+ <div class="gh">המילים מהמשחק, הקשיבי שוב:</div><div class="list">${ws.map(w=>row(w)).join('')}</div>
+ <div class="btns"><button class="go" id="ag">🔁 עוד משחק</button><button id="home">חזרה</button></div>`;
+ bindSay();bindBack();$('#ag').onclick=again;
+}
+function list(){
+ const u=unit(),gs=u.groups.length?u.groups:[[1,999]];
+ app.innerHTML=`<div class="qtop"><button class="x" id="home" aria-label="חזרה">✕</button><h2 style="margin:0">כל המילים</h2></div>
+ ${gs.map(g=>{const ws=ALL[ui].filter(w=>w.r>=g[0]&&w.r<=g[1]);return `${u.groups.length?`<div class="gh">${u.glab(g)}</div>`:''}<div class="list">${ws.map(w=>row(w,known(w)?'ok':'')).join('')}</div>`}).join('')}
+ <p class="note">מסגרת ירוקה = מילה שכבר יודעים (2 תשובות נכונות ברצף).</p>`;
+ bindSay();bindBack();
+}
+
+/* ---------- READERS ---------- */
+const rtop=t=>`<div class="qtop"><button class="x" id="home" aria-label="חזרה">→</button><h1 class="uh">${t}</h1></div>`;
+function abcPage(){
+ leave();
+ app.innerHTML=`${rtop('🔤 האלפבית')}<p class="note">לוחצים על אות ושומעים אותה ואת המילה.</p>
+ <div class="abc">${OLD.abc.map((a,i)=>`<button class="ab" data-i="${i}"><b class="en">${a[0]}</b><span class="emo">${a[3]}</span><span class="en">${a[1]}</span></button>`).join('')}</div>
+ <div class="btns"><button class="go" id="all">🎵 להקריא את כל האלפבית</button></div>`;
+ $('#home').onclick=()=>go('');
+ app.querySelectorAll('.ab').forEach(b=>b.onclick=()=>{const a=OLD.abc[+b.dataset.i];say(a[0][0]+'. '+a[1])});
+ $('#all').onclick=()=>sayAll(OLD.abc.map(a=>a[0][0]),i=>app.querySelectorAll('.ab').forEach((b,k)=>b.classList.toggle('on',k===i)));
+ scrollTo(0,0);
+}
+function linesPage(title,lines,games){
+ leave();
+ app.innerHTML=`${rtop(title)}
+ <div class="btns two"><button class="go" id="all">🔊 להקריא הכול</button><button id="hh">עברית: מוצגת</button></div>
+ <div class="lines">${lines.map((l,i)=>`<div class="ln" data-i="${i}"><button class="sb sm" data-say="${l[0].replace(/"/g,'&quot;')}" aria-label="הקראה">🔊</button><div><div class="en le">${l[0]}</div>${l[1]?`<div class="lh">${l[1]}</div>`:''}</div></div>`).join('')}</div>
+ ${games?`<h2>משחקים</h2><div class="modes">${games.map(x=>mb(x)).join('')}</div>`:''}`;
+ $('#home').onclick=()=>go('');bindSay();
+ $('#all').onclick=()=>sayAll(lines.map(l=>l[0]),i=>app.querySelectorAll('.ln').forEach((b,k)=>b.classList.toggle('on',k===i)));
+ $('#hh').onclick=e=>{const h=app.classList.toggle('nohe');e.target.textContent=h?'עברית: מוסתרת':'עברית: מוצגת'};
+ app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>start(b.dataset.m));
+ scrollTo(0,0);
+}
+const sentPage=()=>linesPage('💬 משפטים',OLD.sent,[['slisten','👂','שומעים ומבינים','שומעים משפט ובוחרים מה הוא אומר'],['sbuild','🧱','בונים משפט','מסדרים את המילים למשפט']]);
+const storyPage=()=>linesPage('🐶 הסיפור של טום',OLD.story,[['stbuild','🧱','בונים משפטים מהסיפור','מסדרים את המילים למשפט']]);
+function songsPage(){
+ leave();
+ app.innerHTML=`${rtop('🎵 שירים')}${OLD.songs.map((s,i)=>`<div class="song"><h2 class="en">${s[0]}</h2><button class="sb sm" data-song="${i}">🔊 להקריא</button><div class="lines">${s[1].map(l=>`<div class="ln"><div class="en le">${l}</div></div>`).join('')}</div></div>`).join('')}`;
+ $('#home').onclick=()=>go('');
+ app.querySelectorAll('[data-song]').forEach(b=>b.onclick=()=>{const s=OLD.songs[+b.dataset.song],els=b.nextElementSibling.querySelectorAll('.ln');sayAll(s[1],i=>els.forEach((e,k)=>e.classList.toggle('on',k===i)))});
+ scrollTo(0,0);
+}
+function badgePage(){
+ leave();const got=Math.min(Math.floor(stars/STEP),STICK.length);
+ app.innerHTML=`${rtop('🏅 האוסף שלי')}
+ <div class="loot"><span class="sc">⭐ ${stars}</span><span class="lock">כל ${STEP} כוכבים פותחים מדבקה</span></div>
+ <h2>מדבקות</h2><div class="stick">${STICK.map((x,i)=>`<span class="${i<got?'':'lockd'}">${i<got?x:'🔒'}</span>`).join('')}</div>
+ <h2>עיטורים</h2><div class="badges">${BADGES().map(b=>`<div class="bdg ${b[3]?'':'off'}"><span>${b[0]}</span><b>${b[1]}</b><small>${b[2]}</small></div>`).join('')}</div>`;
+ $('#home').onclick=()=>go('');
+ scrollTo(0,0);
+}
+
+try{if(location.hash==='#play')history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+route();
+
+}
+</script>
+</body>
+</html>
