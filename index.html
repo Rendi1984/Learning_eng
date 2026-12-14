@@ -190,14 +190,14 @@ const UNITS=[{id:'hl1',title:'<span class="en">Henry and Lucy</span> · פרק 1
 [12,'go','ללכת','🚶',0,'','Let\'s go to the park!','בואי נלך לפארק!'],
 [13,'happy','שמח / שמחה','😀',1,'feel','I am happy today.','אני שמחה היום.'],
 [13,'sad','עצוב / עצובה','😢',1,'feel','The monster is sad.','המפלצת עצובה.'],
-[13,'little','קטן / קטנה','🐭',1,'','The mouse is little.','העכבר קטן.'],
+[13,'little','קטן / קטנה','🤏',0,'','The mouse is little.','העכבר קטן.'],
 [13,'everyday','כל יום','📅',0,'','I play every day.','אני משחקת כל יום.'],
 [14,'magic stardust','אבקת כוכבים קסומה','🪄✨',1,'night','The magic stardust shines.','אבקת הכוכבים הקסומה נוצצת.'],
 [14,'superkids','ילדי־על (ילדים גיבורים)','🦸',1,'','The superkids help people.','ילדי־העל עוזרים לאנשים.'],
 [14,'take','לקחת','✋',0,'','Take a pen.','קחי עט.'],
 [14,'find','למצוא','🔍',1,'','I cannot find my bag.','אני לא מוצאת את התיק שלי.'],
 [15,'visit','לבקר','👋',0,'','We visit Grandma.','אנחנו מבקרים את סבתא.'],
-[15,'eat','לאכול','😋',1,'','I eat an apple.','אני אוכלת תפוח.'],
+[15,'eat','לאכול','🍽️',1,'','I eat an apple.','אני אוכלת תפוח.'],
 [15,'wait','לחכות','⏳',0,'','Wait for me!','חכי לי!'],
 [15,'see','לראות','👀',1,'','I see a bird.','אני רואה ציפור.'],
 [16,'more','עוד / יותר','➕',0,'','I want more ice cream.','אני רוצה עוד גלידה.'],
@@ -318,7 +318,7 @@ function learn(){
  app.innerHTML=`
  <div class="qtop"><button class="x" id="home" aria-label="חזרה">✕</button><div class="bar"><i style="width:${(li+1)/L.length*100}%"></i></div><span>${li+1}/${L.length}</span></div>
  <div class="card">
-  <div class="pic">${pic(w)}</div>
+  <div class="pic" id="pc"><button class="reveal" id="rp">🖼️ הראי לי תמונה</button></div>
   <div class="word en">${w.en}</div>
   <div class="snd"><button class="sb" id="s1">🔊 שמעי</button><button class="sb sm" id="s2">🐢 לאט</button></div>
   <div id="hv"><button class="reveal" id="rv">מה זה בעברית?</button></div>
@@ -329,6 +329,7 @@ function learn(){
  $('#home').onclick=home;
  $('#s1').onclick=()=>say(w.en);$('#s2').onclick=()=>say(w.en,1);$('#s3').onclick=()=>say(w.s);
  $('#rv').onclick=()=>{$('#hv').innerHTML=`<div class="he">${w.he}</div>`};
+ $('#rp').onclick=()=>{$('#pc').innerHTML=pic(w)};
  const nx=()=>{if(li<L.length-1){li++;learn();say(L[li].en)}else home()};
  $('#nx').onclick=nx;$('#pv').onclick=()=>{if(li){li--;learn();say(L[li].en)}};
  $('#ky').onclick=()=>{const s=st(w);if(s.str<1)s.str=1;save();nx()};
