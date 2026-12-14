@@ -120,6 +120,14 @@ details li{margin:4px 0}
 .won{font-size:22px;color:var(--acc);font-weight:600}
 .newst{background:var(--card);color:var(--cink);border-radius:20px;padding:14px;font-weight:600;font-size:20px;display:inline-flex;align-items:center;gap:12px}
 .newst span{font-size:56px}
+.mem{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(min-width:560px){.mem{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.mc{aspect-ratio:1/1.05;min-height:0;padding:6px;background:#6c4fe0;background-image:radial-gradient(circle at 50% 45%,#ffd23f 0 14%,transparent 15%),radial-gradient(1.5px 1.5px at 25% 25%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 75% 70%,#fff 50%,transparent 51%);box-shadow:0 5px 0 #0004;display:flex;align-items:center;justify-content:center;color:var(--cink)}
+.mc.up{background:var(--card)}
+.mc.got{background:#d9f8e4;box-shadow:0 0 0 3px var(--ok)}
+.mc .emo{font-size:clamp(40px,12vw,60px);line-height:1}
+.mc svg{width:80%;height:80%}
+.mw{font-size:clamp(18px,5vw,24px);font-weight:700;line-height:1.15;overflow-wrap:anywhere}
 @media(max-width:420px){.opts.sm3,.opts.one3{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -260,6 +268,7 @@ const MODES=[
  ['listen','👂','שומעים ובוחרים','שומעים מילה ובוחרים מה היא'],
  ['read','👀','קוראים ומבינים','קוראים באנגלית ובוחרים בעברית'],
  ['spell','✏️','מאייתים','בונים את המילה מאותיות'],
+ ['memory','🃏','משחק זיכרון','מוצאים זוג: מילה באנגלית ותמונה'],
  ['list','📋','כל המילים','רשימה כמו בדף, עם הקראה']
 ];
 const TMODES=[
@@ -334,6 +343,7 @@ function pickQ(pool,t,n){return shuf(pool.filter(OK[t])).sort((a,b)=>(S[a.id]?.s
 function start(m){
  qmode=m;earned=0;
  if(m==='list')return list();
+ if(m==='memory')return memory();
  const all=ALL[ui];
  let pool=m==='hard'?hard():['test','bank','sort','odd','fill'].includes(m)?all:words();
  if(m==='learn'){L=pool.slice();li=0;learn();say(L[0].en);return}
@@ -423,6 +433,42 @@ function spell(q){
   $('#fb').innerHTML=`יפה שסיימת! ננסה אותה שוב עוד מעט 💪<span class="ans"><span class="en">${w.en}</span> = ${w.he}</span>`;say(w.en);
   const n=document.createElement('button');n.className='next';n.textContent='הבא ←';n.onclick=()=>{qi++;ask()};$('#fb').after(n);n.focus()};
  say(w.en);
+}
+
+/* ---------- MEMORY ---------- */
+function memory(){
+ let pool=words().filter(w=>w.pic);
+ if(pool.length<6)pool=pool.concat(shuf(ALL[ui].filter(w=>w.pic&&!pool.includes(w))).slice(0,6-pool.length));
+ const ws=shuf(pool).sort((a,b)=>(S[a.id]?.str||0)-(S[b.id]?.str||0)).slice(0,6);
+ const cards=shuf(ws.flatMap(w=>[{w,k:'w'},{w,k:'p'}]));
+ let open=[],pairs=0,tries=0,lock=false;
+ app.innerHTML=`<div class="qtop"><button class="x" id="home" aria-label="חזרה">✕</button><div class="bar"><i id="mb" style="width:0"></i></div><span id="mt">0 ניסיונות</span></div>
+ <div class="inst">הפכי שני קלפים ומצאי זוג: מילה באנגלית + התמונה שלה</div>
+ <div class="mem">${cards.map((c,i)=>`<button class="mc" data-i="${i}" aria-label="קלף ${i+1}"></button>`).join('')}</div>
+ <div class="fb" id="fb" aria-live="polite"></div>`;
+ $('#home').onclick=home;
+ const els=[...app.querySelectorAll('.mc')];
+ const face=(i,on)=>{const c=cards[i],b=els[i];b.classList.toggle('up',on);b.innerHTML=on?(c.k==='w'?`<span class="en mw">${c.w.en}</span>`:pic(c.w)):''};
+ els.forEach((b,i)=>b.onclick=()=>{
+  if(lock||b.classList.contains('up'))return;
+  face(i,true);if(cards[i].k==='w')say(cards[i].w.en);
+  open.push(i);if(open.length<2)return;
+  tries++;$('#mt').textContent=tries+' ניסיונות';
+  const [a,c]=open;open=[];
+  if(cards[a].w===cards[c].w){
+   pairs++;[a,c].forEach(j=>els[j].classList.add('got'));say(cards[a].w.en);
+   $('#fb').innerHTML=`🌟 ${rnd(GOOD)} <span class="en">${cards[a].w.en}</span>`;$('#mb').style.width=pairs/6*100+'%';
+   if(pairs===6)setTimeout(()=>memEnd(ws,tries),900);
+  }else{lock=true;$('#fb').textContent='';setTimeout(()=>{face(a,false);face(c,false);lock=false},1100)}
+ });
+}
+function memEnd(ws,tries){
+ const bonus=tries<=9?3:0,newSt=addStars(6+bonus);
+ app.innerHTML=`<div class="res"><div class="stars">${tries<=9?'⭐⭐⭐':tries<=13?'⭐⭐':'⭐'}</div><h2>מצאת את כל הזוגות ב־${tries} ניסיונות!</h2>
+ <p class="won">+${6+bonus} ⭐ ${bonus?'(בונוס על 9 ניסיונות או פחות)':''}</p>${newSt?`<div class="newst"><span>${newSt}</span>מדבקה חדשה לאוסף!</div>`:''}</div>
+ <div class="gh">המילים מהמשחק, הקשיבי שוב:</div><div class="list">${ws.map(w=>row(w)).join('')}</div>
+ <div class="btns"><button class="go" id="ag">🔁 עוד משחק</button><button id="home">לתפריט</button></div>`;
+ bindSay();$('#home').onclick=home;$('#ag').onclick=memory;
 }
 
 /* ---------- RESULT & LIST ---------- */
